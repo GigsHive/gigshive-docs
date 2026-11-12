@@ -1,7 +1,11 @@
 ## Description
 
-Documentation, product requirements, architecture, business rules, and technical specifications for GigHive.
+Documentation, product requirements, architecture, business rules, and technical specifications for GigsHive.
 
-## Platform summary
+## Current documents (v1.1, November 2026)
 
-A Nigerian talent marketplace connecting companies with BVN/NIN-verified digital creators and skilled artisans, featuring Paystack-funded escrow, a five-day review period, and a 0% platform commission.
+- `docs/frontend/`: Frontend Engineering Blueprint, Data and State Design, MVP Scope and Implementation Plan (Markdown and PDF).
+- `docs/backend/`: Backend Engineering Blueprint, Database Design, MVP Scope and Implementation Plan (Markdown and original Word files).
+- `docs/ALIGNMENT_FRONTEND_BACKEND.md`: how the frontend and backend docs line up, and what the backend docs still need.
+
+The earlier Catalyst V2 documents are kept for reference in `docs/archive/catalyst-v2/` and are out of date.

@@ -246,7 +246,7 @@ Remove the trust gap in informal work by combining identity verification, escrow
 
 7.  The worker withdraws wallet funds to a verified **bank account** (payout).
 
-> **Revenue model:** Fee values are **TBD**. The architecture supports a client-side service fee, an optional worker-side platform fee, and worker subscriptions. All are runtime-editable configuration (§6.13) and are snapshotted on each contract so historical amounts never change retroactively.
+> **Revenue model: Fee values are planning defaults (worker fee 10 percent, client fee 0 percent) held in configuration. The architecture supports a client-side service fee, an optional worker-side platform fee, and worker subscriptions. All are runtime-editable configuration (§6.13) and are snapshotted on each contract so historical amounts never change retroactively.**
 
 ## 2.7 Stakeholders
 
@@ -290,16 +290,16 @@ All intended features are listed below with their delivery priority. Priorities 
 
 ## 2.9 Non-Functional Requirements
 
-| **Area**        | **Requirement**                                                                                                      |
-|-----------------|----------------------------------------------------------------------------------------------------------------------|
-| Correctness     | No lost, duplicated or unaccounted money. Every payment, escrow and payout operation is idempotent and ledgered.     |
-| Security        | Least-privilege RBAC; encrypted or hashed sensitive data; signed-webhook verification; OWASP Top 10 addressed (§10). |
-| Availability    | Stateless application tier that scales horizontally; background work isolated in queues. Numeric targets: TBD.       |
-| Performance     | Interactive endpoints respond quickly under normal load; heavy work is queued. Numeric targets: TBD.                 |
-| Auditability    | Privileged and financial actions are attributable to an actor and time.                                              |
-| Maintainability | Consistent module structure, enforced boundaries, automated quality gates.                                           |
-| Data protection | Design for Nigerian data-protection obligations (legal review required; see §16.3).                                  |
-| Localisation    | Nigerian Naira (NGN), Nigerian phone formats, Africa/Lagos business timezone; storage in UTC.                        |
+| **Area**        | **Requirement**                                                                                                                                         |
+|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Correctness     | No lost, duplicated or unaccounted money. Every payment, escrow and payout operation is idempotent and ledgered.                                        |
+| Security        | Least-privilege RBAC; encrypted or hashed sensitive data; signed-webhook verification; OWASP Top 10 addressed (§10).                                    |
+| Availability    | Stateless application tier that scales horizontally; background work isolated in queues. Numeric targets: set before launch (frontend budgets: FOI-07). |
+| Performance     | Interactive endpoints respond quickly under normal load; heavy work is queued. Numeric targets: set before launch (frontend budgets: FOI-07).           |
+| Auditability    | Privileged and financial actions are attributable to an actor and time.                                                                                 |
+| Maintainability | Consistent module structure, enforced boundaries, automated quality gates.                                                                              |
+| Data protection | Design for Nigerian data-protection obligations (legal review required; see §16.3).                                                                     |
+| Localisation    | Nigerian Naira (NGN), Nigerian phone formats, Africa/Lagos business timezone; storage in UTC.                                                           |
 
 ## 2.10 High-Level System Context
 
@@ -309,18 +309,19 @@ All intended features are listed below with their delivery priority. Priorities 
 
 ## 2.11 Key Architectural Decisions
 
-| **\#** | **Decision**                                              | **Rationale**                                                                                                               |
-|--------|-----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| AD-01  | Laravel modular monolith                                  | Fastest path to a reliable MVP for a two-person backend team, while module boundaries keep service extraction possible.     |
-| AD-02  | REST API for separate frontends                           | Frontend and backend teams work in parallel against a documented contract; the same API serves web, admin and later mobile. |
-| AD-03  | MySQL as system of record                                 | Team decision; mature, transactional, widely hosted.                                                                        |
-| AD-04  | Redis required                                            | Backs caching, queues, rate limiting and locks. Treated as infrastructure, not an optional add-on.                          |
-| AD-05  | Provider interfaces for payments, KYC, SMS                | Vendors will change. Business code depends on interfaces; adapters are swappable by configuration.                          |
-| AD-06  | Money as integer kobo                                     | Eliminates floating-point errors.                                                                                           |
-| AD-07  | Append-only ledger for wallet and escrow movements        | Provides an auditable history and enables reconciliation.                                                                   |
-| AD-08  | ULID primary keys                                         | Non-enumerable, time-sortable, index-friendly in MySQL.                                                                     |
-| AD-09  | Admin approval gates worker marketplace participation     | Protects clients; separates restricted KYC data from marketplace data.                                                      |
-| AD-10  | Fees as runtime configuration with per-contract snapshots | Fee policy is undecided and likely to change; history must not.                                                             |
+| **\#** | **Decision**                                                          | **Rationale**                                                                                                               |
+|--------|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| AD-01  | Laravel modular monolith                                              | Fastest path to a reliable MVP for a two-person backend team, while module boundaries keep service extraction possible.     |
+| AD-02  | REST API for separate frontends                                       | Frontend and backend teams work in parallel against a documented contract; the same API serves web, admin and later mobile. |
+| AD-03  | MySQL as system of record                                             | Team decision; mature, transactional, widely hosted.                                                                        |
+| AD-04  | Redis required                                                        | Backs caching, queues, rate limiting and locks. Treated as infrastructure, not an optional add-on.                          |
+| AD-05  | Provider interfaces for payments, KYC, SMS                            | Vendors will change. Business code depends on interfaces; adapters are swappable by configuration.                          |
+| AD-06  | Money as integer kobo                                                 | Eliminates floating-point errors.                                                                                           |
+| AD-07  | Append-only ledger for wallet and escrow movements                    | Provides an auditable history and enables reconciliation.                                                                   |
+| AD-08  | ULID primary keys                                                     | Non-enumerable, time-sortable, index-friendly in MySQL.                                                                     |
+| AD-09  | Admin approval gates worker marketplace participation                 | Protects clients; separates restricted KYC data from marketplace data.                                                      |
+| AD-10  | Fees as runtime configuration with per-contract snapshots             | Fee policy is undecided and likely to change; history must not.                                                             |
+| AD-11  | Architecture decisions are recorded in docs/ARCHITECTURE_DECISIONS.md | One agreed record for both teams; changed only by pull request.                                                             |
 
 ## 2.12 Future Considerations
 
@@ -361,7 +362,7 @@ A **User** exists only to authenticate. A **Profile** holds marketplace identity
 
 - Restricted onboarding and KYC information is **never** stored in attributes. It lives in KycVerification and private Media (§6.5, §10.6).
 
-- Whether one User may hold both a client and a worker profile is **TBD** (§16.3). The schema supports it; policy can restrict it.
+- One User may hold a client and a worker profile (OI-05, decided). The schema supports it; policy can restrict it.
 
 ## 3.4 Business Services
 
@@ -381,7 +382,7 @@ A **User** exists only to authenticate. A **Profile** holds marketplace identity
 
 ## 3.5 Business Rules
 
-Rules carry identifiers (BR-nn) so tests, tickets and reviews can reference them. Numeric values shown as TBD are configuration keys, not hard-coded constants.
+Rules carry identifiers (BR-nn) so tests, tickets and reviews can reference them. Numeric values shown as planning defaults are configuration keys, not hard-coded constants.
 
 ### Users and Profiles
 
@@ -406,6 +407,7 @@ Rules carry identifiers (BR-nn) so tests, tickets and reviews can reference them
 | BR-16  | A job’s application_mode (PRICED_BID or APPLICATION) is set before publishing and cannot change afterwards. PRICED_BID proposals require a price and delivery days; for APPLICATION jobs both are optional.                               |
 | BR-17  | Every required screening question must be answered on submit. Screening questions are locked once the job has received a proposal.                                                                                                        |
 | BR-18  | A proposal may carry up to 5 portfolio samples (the worker’s own PORTFOLIO media only) and up to 5 uploaded files (proposed limits, configurable). Application files are private to the applicant, the job’s client and authorised staff. |
+| BR-19  | Accepting a proposal that has no amount requires agreed_amount_kobo from the client, positive and within the job’s limits (BR-15). It becomes the contract amount; the proposal is unchanged.                                             |
 
 ### Contracts and Escrow
 
@@ -414,22 +416,22 @@ Rules carry identifiers (BR-nn) so tests, tickets and reviews can reference them
 | BR-20  | A contract is created from exactly one accepted proposal.                                                                   |
 | BR-21  | Work does not begin until the contract is funded: PENDING_FUNDING → ACTIVE only after a verified successful payment.        |
 | BR-22  | Escrowed funds are released only by: client approval, review-window expiry, or a staff dispute resolution.                  |
-| BR-23  | The review window length is configuration (REVIEW_WINDOW_DAYS, value TBD).                                                  |
-| BR-24  | Revisions are limited per contract (DEFAULT_REVISION_LIMIT, value TBD).                                                     |
+| BR-23  | The review window length is configuration (REVIEW_WINDOW_DAYS, default 7).                                                  |
+| BR-24  | Revisions are limited per contract (DEFAULT_REVISION_LIMIT, default 2).                                                     |
 | BR-25  | Fees are calculated once at contract creation and snapshotted; later configuration changes do not alter existing contracts. |
 | BR-26  | A disputed contract freezes its escrow until resolved.                                                                      |
 
 ### Payments, Wallet and Payouts
 
-| **ID** | **Rule**                                                                                                          |
-|--------|-------------------------------------------------------------------------------------------------------------------|
-| BR-30  | Payment success is determined by a verified webhook or server-side verification, never by a client-supplied flag. |
-| BR-31  | Every payment, release, refund and payout produces ledger entries; ledger entries are immutable.                  |
-| BR-32  | A wallet balance can never be negative.                                                                           |
-| BR-33  | Payouts may only go to a bank account owned by the worker and whose account name has been resolved and recorded.  |
-| BR-34  | A payout cannot exceed the wallet’s available balance and cannot be requested while KYC is unverified.            |
-| BR-35  | A failed or reversed payout returns funds to the wallet through a compensating ledger entry.                      |
-| BR-36  | A client may be refunded only through a recorded Refund tied to a Payment; refund policy specifics are TBD.       |
+| **ID** | **Rule**                                                                                                                                         |
+|--------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| BR-30  | Payment success is determined by a verified webhook or server-side verification, never by a client-supplied flag.                                |
+| BR-31  | Every payment, release, refund and payout produces ledger entries; ledger entries are immutable.                                                 |
+| BR-32  | A wallet balance can never be negative.                                                                                                          |
+| BR-33  | Payouts may only go to a bank account owned by the worker and whose account name has been resolved and recorded.                                 |
+| BR-34  | A payout cannot exceed the wallet’s available balance and cannot be requested while KYC is unverified.                                           |
+| BR-35  | A failed or reversed payout returns funds to the wallet through a compensating ledger entry.                                                     |
+| BR-36  | A client may be refunded only through a recorded Refund tied to a Payment; refund policy is decided in OI-03 and enforced through configuration. |
 
 ### Moderation and Administration
 
@@ -463,22 +465,22 @@ GigsHive is a single deployable Laravel application, internally divided into bus
 
 ## 4.4 Technology Stack
 
-| **Concern**                         | **Choice**                                                               | **Status**                 |
-|-------------------------------------|--------------------------------------------------------------------------|----------------------------|
-| Language                            | PHP (version supported by the chosen Laravel release; pinned at kickoff) | Confirmed: PHP             |
-| Framework                           | Laravel (current stable release; pinned in composer.lock)                | Confirmed                  |
-| Database                            | MySQL 8.0 or later (InnoDB, utf8mb4)                                     | Confirmed: MySQL           |
-| Cache / queue / locks / rate limits | Redis                                                                    | Confirmed: required        |
-| API style                           | REST over HTTPS, JSON, URI-versioned (/api/v1)                           | Confirmed                  |
-| API authentication                  | Laravel Sanctum bearer tokens                                            | Proposed                   |
-| RBAC                                | spatie/laravel-permission                                                | Proposed                   |
-| Queue supervision                   | Laravel Horizon                                                          | Proposed                   |
-| Payments                            | Paystack, behind PaymentGatewayInterface                                 | Confirmed (first provider) |
-| KYC, SMS, Email, Object storage     | Providers behind interfaces / Laravel drivers                            | Providers TBD              |
-| Testing                             | Pest (on PHPUnit) or PHPUnit                                             | TBD                        |
-| Code quality                        | Laravel Pint, Larastan (PHPStan)                                         | Proposed                   |
-| API documentation                   | OpenAPI 3 generated from code (tool TBD)                                 | Proposed                   |
-| Containers                          | Docker                                                                   | Proposed                   |
+| **Concern**                         | **Choice**                                                               | **Status**                            |
+|-------------------------------------|--------------------------------------------------------------------------|---------------------------------------|
+| Language                            | PHP (version supported by the chosen Laravel release; pinned at kickoff) | Confirmed: PHP                        |
+| Framework                           | Laravel (current stable release; pinned in composer.lock)                | Confirmed                             |
+| Database                            | MySQL 8.0 or later (InnoDB, utf8mb4)                                     | Confirmed: MySQL                      |
+| Cache / queue / locks / rate limits | Redis                                                                    | Confirmed: required                   |
+| API style                           | REST over HTTPS, JSON, URI-versioned (/api/v1)                           | Confirmed                             |
+| API authentication                  | Laravel Sanctum bearer tokens                                            | Proposed                              |
+| RBAC                                | spatie/laravel-permission                                                | Proposed                              |
+| Queue supervision                   | Laravel Horizon                                                          | Proposed                              |
+| Payments                            | Paystack, behind PaymentGatewayInterface                                 | Confirmed (first provider)            |
+| KYC, SMS, Email, Object storage     | Providers behind interfaces / Laravel drivers                            | Providers chosen later (OI-07, OI-08) |
+| Testing                             | Pest (on PHPUnit) or PHPUnit                                             | TBD                                   |
+| Code quality                        | Laravel Pint, Larastan (PHPStan)                                         | Proposed                              |
+| API documentation                   | OpenAPI 3 generated from code (tool TBD)                                 | Proposed                              |
+| Containers                          | Docker                                                                   | Proposed                              |
 
 ## 4.5 Application Layering
 
@@ -669,15 +671,15 @@ All modules are specified with the same aspects so they can be compared and revi
 
 ### Profile status lifecycle
 
-| **From**       | **To**         | **Trigger / guard**                                                                                      |
-|----------------|----------------|----------------------------------------------------------------------------------------------------------|
-| INCOMPLETE     | PENDING_REVIEW | Owner submits a complete profile; email verified (BR-02).                                                |
-| PENDING_REVIEW | ACTIVE         | Staff approves (BR-03). Worker approval additionally requires required KYC to be satisfied (policy TBD). |
-| PENDING_REVIEW | REJECTED       | Staff rejects with a reason.                                                                             |
-| REJECTED       | PENDING_REVIEW | Owner corrects and resubmits.                                                                            |
-| ACTIVE         | SUSPENDED      | Staff action or automated moderation rule; optional suspended_until.                                     |
-| SUSPENDED      | ACTIVE         | Staff reinstates or suspension expires.                                                                  |
-| Any            | DELETED        | Soft delete; terminal. Financial history is retained.                                                    |
+| **From**       | **To**         | **Trigger / guard**                                                                                         |
+|----------------|----------------|-------------------------------------------------------------------------------------------------------------|
+| INCOMPLETE     | PENDING_REVIEW | Owner submits a complete profile; email verified (BR-02).                                                   |
+| PENDING_REVIEW | ACTIVE         | Staff approves (BR-03). Worker approval additionally requires required KYC to be satisfied (OI-04 default). |
+| PENDING_REVIEW | REJECTED       | Staff rejects with a reason.                                                                                |
+| REJECTED       | PENDING_REVIEW | Owner corrects and resubmits.                                                                               |
+| ACTIVE         | SUSPENDED      | Staff action or automated moderation rule; optional suspended_until.                                        |
+| SUSPENDED      | ACTIVE         | Staff reinstates or suspension expires.                                                                     |
+| Any            | DELETED        | Soft delete; terminal. Financial history is retained.                                                       |
 
 > **Client activation (TBD):** Whether client profiles also require staff review, or become ACTIVE after email/phone verification, is an open policy decision (§16.3). The state machine supports both.
 
@@ -750,29 +752,29 @@ All modules are specified with the same aspects so they can be compared and revi
 
 ### Job status lifecycle
 
-| **From**           | **To**             | **Trigger / guard**                                        |
-|--------------------|--------------------|------------------------------------------------------------|
-| DRAFT              | OPEN               | Client publishes (BR-10). Pre-publication moderation: TBD. |
-| OPEN               | IN_PROGRESS        | A proposal is accepted and a contract created (BR-14).     |
-| IN_PROGRESS        | OPEN               | Contract cancelled while PENDING_FUNDING (Proposed).       |
-| IN_PROGRESS        | CLOSED             | Contract completed.                                        |
-| OPEN               | CLOSED / CANCELLED | Client closes or cancels.                                  |
-| OPEN               | EXPIRED            | Scheduled job after JOB_EXPIRY_DAYS.                       |
-| OPEN / IN_PROGRESS | REMOVED            | Staff moderation action (audited).                         |
+| **From**           | **To**             | **Trigger / guard**                                                          |
+|--------------------|--------------------|------------------------------------------------------------------------------|
+| DRAFT              | OPEN               | Client publishes (BR-10). Pre-publication moderation: off at launch (OI-10). |
+| OPEN               | IN_PROGRESS        | A proposal is accepted and a contract created (BR-14).                       |
+| IN_PROGRESS        | OPEN               | Contract cancelled while PENDING_FUNDING (Proposed).                         |
+| IN_PROGRESS        | CLOSED             | Contract completed.                                                          |
+| OPEN               | CLOSED / CANCELLED | Client closes or cancels.                                                    |
+| OPEN               | EXPIRED            | Scheduled job after JOB_EXPIRY_DAYS.                                         |
+| OPEN / IN_PROGRESS | REMOVED            | Staff moderation action (audited).                                           |
 
 **Discovery.** Initial discovery uses indexed MySQL queries with filters and cursor or page pagination. A dedicated search engine is deferred (§14.5). post_type reserves the value RFQ for request-for-quote (P1) so no migration is needed later.
 
 ## 6.9 Proposals Module
 
-| **Aspect**                   | **Specification**                                                                                                                                                                             |
-|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Priority                     | P0                                                                                                                                                                                            |
-| Responsibility               | Workers submit proposals or job applications (priced, or with optional price) on open jobs; clients review and decide; workers may withdraw.                                                  |
-| Owns entities                | Proposal.                                                                                                                                                                                     |
-| Key operations               | Submit (with screening answers, availability and portfolio samples); attach files; edit while submitted; withdraw; list by job (client) and by worker; accept; reject; expire on job closure. |
-| Consumes (public interfaces) | Jobs; Profiles; Contracts (create contract on acceptance); Subscriptions (P1: spend a connect).                                                                                               |
-| Emits events                 | ProposalSubmitted, ProposalAccepted, ProposalRejected, ProposalWithdrawn.                                                                                                                     |
-| Business rules               | BR-11 to BR-18.                                                                                                                                                                               |
+| **Aspect**                   | **Specification**                                                                                                                                                                                                                                                         |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Priority                     | P0                                                                                                                                                                                                                                                                        |
+| Responsibility               | Workers submit proposals or job applications (priced, or with optional price) on open jobs; clients review and decide; workers may withdraw.                                                                                                                              |
+| Owns entities                | Proposal.                                                                                                                                                                                                                                                                 |
+| Key operations               | Submit (with screening answers, availability and portfolio samples); attach files; edit while submitted; withdraw; list by job (client) and by worker; accept; reject; expire on job closure. Accepting a proposal without an amount requires agreed_amount_kobo (BR-19). |
+| Consumes (public interfaces) | Jobs; Profiles; Contracts (create contract on acceptance); Subscriptions (P1: spend a connect).                                                                                                                                                                           |
+| Emits events                 | ProposalSubmitted, ProposalAccepted, ProposalRejected, ProposalWithdrawn.                                                                                                                                                                                                 |
+| Business rules               | BR-11 to BR-19.                                                                                                                                                                                                                                                           |
 
 | **From**  | **To**    | **Trigger / guard**                                                                                       |
 |-----------|-----------|-----------------------------------------------------------------------------------------------------------|
@@ -783,15 +785,15 @@ All modules are specified with the same aspects so they can be compared and revi
 
 ## 6.10 Contracts Module
 
-| **Aspect**                   | **Specification**                                                                                                                                                                    |
-|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Priority                     | P0                                                                                                                                                                                   |
-| Responsibility               | The agreement between client and worker created from an accepted proposal: pricing snapshot, funding status, delivery, revisions, approval, cancellation and review-window deadline. |
-| Owns entities                | Contract, Deliverable.                                                                                                                                                               |
-| Key operations               | Create from proposal; initiate funding; submit deliverable; approve; request revision; cancel; auto-complete when the review window lapses; open dispute.                            |
-| Consumes (public interfaces) | Proposals/Jobs/Profiles (read via interfaces); Payments (EscrowServiceInterface, PaymentServiceInterface); Wallet (credit on release); Administration (fee configuration).           |
-| Emits events                 | ContractCreated, ContractFunded, DeliverableSubmitted, RevisionRequested, ContractCompleted, ContractCancelled.                                                                      |
-| Business rules               | BR-20 to BR-26.                                                                                                                                                                      |
+| **Aspect**                   | **Specification**                                                                                                                                                                                                                                           |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Priority                     | P0                                                                                                                                                                                                                                                          |
+| Responsibility               | The agreement between client and worker created from an accepted proposal: pricing snapshot, funding status, delivery, revisions, approval, cancellation and review-window deadline.                                                                        |
+| Owns entities                | Contract, Deliverable.                                                                                                                                                                                                                                      |
+| Key operations               | Create from proposal; initiate funding; submit deliverable; approve; request revision; cancel; auto-complete when the review window lapses; open dispute. For an unpriced proposal the contract amount is the agreed amount supplied at acceptance (BR-19). |
+| Consumes (public interfaces) | Proposals/Jobs/Profiles (read via interfaces); Payments (EscrowServiceInterface, PaymentServiceInterface); Wallet (credit on release); Administration (fee configuration).                                                                                  |
+| Emits events                 | ContractCreated, ContractFunded, DeliverableSubmitted, RevisionRequested, ContractCompleted, ContractCancelled.                                                                                                                                             |
+| Business rules               | BR-20 to BR-26.                                                                                                                                                                                                                                             |
 
 **Fee snapshot.** At creation the Contracts module asks Administration for the current fee configuration, computes client_fee_kobo and worker_fee_kobo, and stores them with agreed_amount_kobo and total_charge_kobo. Formulas are TBD; the snapshot mechanism is fixed (BR-25).
 
@@ -806,7 +808,7 @@ All modules are specified with the same aspects so they can be compared and revi
 | DELIVERED          | ACTIVE                | Client requests a revision within the revision limit (BR-24).           |
 | ACTIVE / DELIVERED | DISPUTED              | Either party opens a dispute; escrow is frozen (BR-26).                 |
 | DISPUTED           | COMPLETED / CANCELLED | Staff resolution: release, refund or split.                             |
-| ACTIVE             | CANCELLED             | Agreed cancellation or staff action; escrow refunded per policy (TBD).  |
+| ACTIVE             | CANCELLED             | Agreed cancellation or staff action; escrow refunded per OI-03.         |
 
 ## 6.11 Payments & Escrow Module
 
@@ -876,9 +878,9 @@ All modules are specified with the same aspects so they can be compared and revi
 
 - A payout request debits the wallet immediately (funds reserved), then calls the gateway on a queue. Failure, reversal or cancellation writes a compensating credit (BR-35).
 
-- Bank account numbers are encrypted at rest; only the last four digits are displayed. The account name returned by the gateway’s resolve call is stored and compared to the profile’s verified name (policy TBD).
+- Bank account numbers are encrypted at rest; only the last four digits are displayed. The account name returned by the gateway’s resolve call is stored and compared to the profile’s verified name (OI-04 default).
 
-- Whether payouts are processed automatically or require staff approval is **TBD** (§16.3); the schema carries approved_by/approved_at to support either.
+- Payouts are automatic up to PAYOUT_AUTO_APPROVE_MAX_KOBO and staff-approved above it or on a new bank account (OI-06); the schema carries approved_by/approved_at to support either.
 
 ### Payout state machine
 
@@ -902,19 +904,23 @@ All modules are specified with the same aspects so they can be compared and revi
 | Emits events                 | ConfigChanged.                                                                                                                                                           |
 | Business rules               | BR-40, BR-41.                                                                                                                                                            |
 
-Initial configuration keys. **All numeric values are TBD** and are set by the product owner, not by developers.
+Initial configuration keys. Values below are planning defaults (Architecture Decisions); the product owner confirms or changes them, and developers never hard-code them.
 
-| **Key**                                       | **Purpose**                                        | **Value** |
-|-----------------------------------------------|----------------------------------------------------|-----------|
-| CLIENT_FEE_PERCENT / \_FLAT_KOBO / \_CAP_KOBO | Client-side service fee parameters.                | TBD       |
-| WORKER_FEE_PERCENT / \_FLAT_KOBO              | Worker-side platform fee parameters (may be zero). | TBD       |
-| REVIEW_WINDOW_DAYS                            | Client review period before auto-release.          | TBD       |
-| DEFAULT_REVISION_LIMIT                        | Revisions included per contract.                   | TBD       |
-| MIN_PAYOUT_KOBO                               | Smallest withdrawal.                               | TBD       |
-| PAYMENT_ABANDON_AFTER_MINUTES                 | When a pending payment is abandoned.               | TBD       |
-| JOB_EXPIRY_DAYS                               | Open-job lifetime.                                 | TBD       |
-| KYC_REQUIRED_FOR_WORKER / \_FOR_CLIENT        | Whether verification gates activation.             | TBD       |
-| OTP_TTL_MINUTES / OTP_MAX_ATTEMPTS            | OTP policy.                                        | TBD       |
+| **Key**                                         | **Purpose**                                        | **Value**                                     |
+|-------------------------------------------------|----------------------------------------------------|-----------------------------------------------|
+| CLIENT_FEE_PERCENT / \_FLAT_KOBO / \_CAP_KOBO   | Client-side service fee parameters.                | 0 percent (planning value)                    |
+| WORKER_FEE_PERCENT / \_FLAT_KOBO                | Worker-side platform fee parameters (may be zero). | 10 percent; half-up rounding (planning value) |
+| REVIEW_WINDOW_DAYS                              | Client review period before auto-release.          | 7                                             |
+| DEFAULT_REVISION_LIMIT                          | Revisions included per contract.                   | 2                                             |
+| MIN_PAYOUT_KOBO                                 | Smallest withdrawal.                               | 100000 (NGN 1,000; planning value)            |
+| PAYMENT_ABANDON_AFTER_MINUTES                   | When a pending payment is abandoned.               | 30                                            |
+| JOB_EXPIRY_DAYS                                 | Open-job lifetime.                                 | 30                                            |
+| KYC_REQUIRED_FOR_WORKER / \_FOR_CLIENT          | Whether verification gates activation.             | true / false                                  |
+| OTP_TTL_MINUTES / OTP_MAX_ATTEMPTS              | OTP policy.                                        | 10 / 5                                        |
+| PAYOUT_AUTO_APPROVE_MAX_KOBO                    | Largest payout approved automatically.             | 50000000 (NGN 500,000)                        |
+| MAX_SCREENING_QUESTIONS / MAX_APPLICATION_FILES | Application limits (BR-17, BR-18).                 | 5 / 5                                         |
+| MAX_APPLICATION_FILE_MB / MAX_PORTFOLIO_SAMPLES | File size and portfolio sample limits.             | 10 / 5                                        |
+| JOB_PREMODERATION_ENABLED                       | Hold new jobs for staff review before publication. | false                                         |
 
 ## 6.14 Notifications Module (P1)
 
@@ -1266,16 +1272,16 @@ The version is in the URI: /api/v1/.... Within v1, only additive, backward-compa
 
 ## 9.7 Error Handling
 
-| **HTTP** | **When**                                                                   | **Example code**                             |
-|----------|----------------------------------------------------------------------------|----------------------------------------------|
-| 400      | Malformed request.                                                         | BAD_REQUEST                                  |
-| 401      | Missing, invalid or expired credentials; invalid webhook signature.        | UNAUTHENTICATED                              |
-| 403      | Authenticated but not permitted; profile not active.                       | FORBIDDEN, PROFILE_NOT_ACTIVE                |
-| 404      | Resource not found or not visible to the caller.                           | NOT_FOUND                                    |
-| 409      | State conflict or duplicate.                                               | INVALID_STATE_TRANSITION, DUPLICATE_PROPOSAL |
-| 422      | Validation failure.                                                        | VALIDATION_FAILED                            |
-| 429      | Rate limit exceeded.                                                       | TOO_MANY_REQUESTS                            |
-| 5xx      | Unexpected server or provider failure. Details are logged, never returned. | SERVER_ERROR, PROVIDER_UNAVAILABLE           |
+| **HTTP** | **When**                                                                   | **Example code**                                                                                |
+|----------|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| 400      | Malformed request.                                                         | BAD_REQUEST                                                                                     |
+| 401      | Missing, invalid or expired credentials; invalid webhook signature.        | UNAUTHENTICATED                                                                                 |
+| 403      | Authenticated but not permitted; profile not active.                       | FORBIDDEN, PROFILE_NOT_ACTIVE                                                                   |
+| 404      | Resource not found or not visible to the caller.                           | NOT_FOUND                                                                                       |
+| 409      | State conflict or duplicate.                                               | INVALID_STATE_TRANSITION, DUPLICATE_PROPOSAL, QUESTIONS_LOCKED                                  |
+| 422      | Validation failure.                                                        | VALIDATION_FAILED, SCREENING_ANSWER_REQUIRED, AGREED_AMOUNT_REQUIRED, ATTACHMENT_LIMIT_EXCEEDED |
+| 429      | Rate limit exceeded.                                                       | TOO_MANY_REQUESTS                                                                               |
+| 5xx      | Unexpected server or provider failure. Details are logged, never returned. | SERVER_ERROR, PROVIDER_UNAVAILABLE                                                              |
 
 Domain exceptions extend a base DomainException carrying a stable error code. A single exception handler maps them to the envelope above. Error code values are part of the API contract and MUST NOT change within a version.
 
@@ -1289,65 +1295,75 @@ Indicative catalogue for the MVP. Exact shapes are finalised in the generated Op
 
 ### Authentication and account
 
-| **Method and path**                              | **Purpose**                | **Auth**      |
-|--------------------------------------------------|----------------------------|---------------|
-| POST /auth/register                              | Create user account.       | Public        |
-| POST /auth/verify-email                          | Confirm email OTP.         | Public / user |
-| POST /auth/login                                 | Issue token.               | Public        |
-| POST /auth/logout                                | Revoke current token.      | User          |
-| POST /auth/forgot-password, /auth/reset-password | Password recovery.         | Public        |
-| POST /admin/auth/login, /admin/auth/verify-otp   | Staff two-step login.      | Public        |
-| GET /me                                          | Current user and profiles. | User          |
+| **Method and path**                              | **Purpose**                           | **Auth**      |
+|--------------------------------------------------|---------------------------------------|---------------|
+| POST /auth/register                              | Create user account.                  | Public        |
+| POST /auth/verify-email                          | Confirm email OTP.                    | Public / user |
+| POST /auth/login                                 | Issue token.                          | Public        |
+| POST /auth/logout                                | Revoke current token.                 | User          |
+| POST /auth/forgot-password, /auth/reset-password | Password recovery.                    | Public        |
+| POST /admin/auth/login, /admin/auth/verify-otp   | Staff two-step login.                 | Public        |
+| GET /me                                          | Current user and profiles.            | User          |
+| POST /auth/verify-phone; /auth/resend-otp        | Verify a phone number; resend an OTP. | User          |
 
 ### Profiles, verification, media, catalog
 
-| **Method and path**                  | **Purpose**                             | **Auth**      |
-|--------------------------------------|-----------------------------------------|---------------|
-| POST /profiles; PATCH /profiles/{id} | Create and edit own profile.            | User          |
-| POST /profiles/{id}/submit           | Submit for review.                      | Owner         |
-| GET /workers; GET /workers/{id}      | Browse and view active worker profiles. | Public / user |
-| POST /profiles/{id}/verifications    | Submit KYC evidence.                    | Owner         |
-| POST /media                          | Upload a file.                          | User          |
-| GET /categories                      | Category tree.                          | Public        |
+| **Method and path**                  | **Purpose**                                                                                 | **Auth**       |
+|--------------------------------------|---------------------------------------------------------------------------------------------|----------------|
+| POST /profiles; PATCH /profiles/{id} | Create and edit own profile.                                                                | User           |
+| POST /profiles/{id}/submit           | Submit for review.                                                                          | Owner          |
+| GET /workers; GET /workers/{id}      | Browse and view active worker profiles.                                                     | Public / user  |
+| POST /profiles/{id}/verifications    | Submit KYC evidence.                                                                        | Owner          |
+| POST /media                          | Upload a file.                                                                              | User           |
+| GET /categories                      | Category tree.                                                                              | Public         |
+| GET /profiles/{id}                   | Owner projection (address, status_reason, suspended_until) or public projection for others. | Owner / public |
+| GET /profiles/{id}/verifications     | Own verification list: status and last four characters only.                                | Owner          |
+| GET /media/{id}/signed-url           | Short-lived URL for a private file the caller may see.                                      | Party / staff  |
+| GET /config/public                   | Public limits: uploads, screening questions, attachments, review window, revision limit.    | Public         |
 
 ### Jobs, proposals, contracts
 
-| **Method and path**                                      | **Purpose**                                               | **Auth**        |
-|----------------------------------------------------------|-----------------------------------------------------------|-----------------|
-| POST /jobs; PATCH /jobs/{id}                             | Create and edit job drafts.                               | Client          |
-| POST /jobs/{id}/publish; /close; /cancel                 | Job lifecycle.                                            | Client          |
-| GET /jobs; GET /jobs/{id}                                | Discover and view open jobs.                              | Public / user   |
-| POST /jobs/{id}/proposals                                | Submit a proposal or job application.                     | Worker          |
-| PATCH /proposals/{id}                                    | Edit while SUBMITTED.                                     | Worker          |
-| POST /proposals/{id}/attachments                         | Upload application files (Media, APPLICATION_ATTACHMENT). | Worker          |
-| GET /jobs/{id}/proposals                                 | List proposals for own job.                               | Client          |
-| POST /proposals/{id}/accept; /reject; /withdraw          | Decide or withdraw.                                       | Client / worker |
-| GET /contracts; GET /contracts/{id}                      | View own contracts.                                       | Party           |
-| POST /contracts/{id}/fund                                | Start payment (idempotent).                               | Client          |
-| POST /contracts/{id}/deliverables                        | Submit work.                                              | Worker          |
-| POST /contracts/{id}/approve; /request-revision; /cancel | Review decisions.                                         | Client / party  |
+| **Method and path**                                      | **Purpose**                                                                                            | **Auth**        |
+|----------------------------------------------------------|--------------------------------------------------------------------------------------------------------|-----------------|
+| POST /jobs; PATCH /jobs/{id}                             | Create and edit job drafts.                                                                            | Client          |
+| POST /jobs/{id}/publish; /close; /cancel                 | Job lifecycle.                                                                                         | Client          |
+| GET /jobs; GET /jobs/{id}                                | Discover and view open jobs. GET /jobs?mine=true lists the client’s own jobs in every status.          | Public / user   |
+| POST /jobs/{id}/proposals                                | Submit a proposal or job application.                                                                  | Worker          |
+| PATCH /proposals/{id}                                    | Edit while SUBMITTED.                                                                                  | Worker          |
+| POST /proposals/{id}/attachments                         | Upload application files (Media, APPLICATION_ATTACHMENT).                                              | Worker          |
+| GET /jobs/{id}/proposals                                 | List proposals for own job.                                                                            | Client          |
+| POST /proposals/{id}/accept; /reject; /withdraw          | Decide or withdraw. Accept takes agreed_amount_kobo, required when the proposal has no amount (BR-19). | Client / worker |
+| GET /contracts; GET /contracts/{id}                      | View own contracts.                                                                                    | Party           |
+| POST /contracts/{id}/fund                                | Start payment (idempotent).                                                                            | Client          |
+| POST /contracts/{id}/deliverables                        | Submit work.                                                                                           | Worker          |
+| POST /contracts/{id}/approve; /request-revision; /cancel | Review decisions.                                                                                      | Client / party  |
+| GET /proposals                                           | List the worker’s own proposals and applications (mine=true).                                          | Worker          |
 
 ### Wallet, payouts, webhooks
 
-| **Method and path**                                 | **Purpose**                                    | **Auth**  |
-|-----------------------------------------------------|------------------------------------------------|-----------|
-| GET /wallet; GET /wallet/transactions               | Balance and statement.                         | Worker    |
-| GET/POST /bank-accounts; DELETE /bank-accounts/{id} | Manage payout accounts (resolved before save). | Worker    |
-| POST /payouts; GET /payouts                         | Request and list withdrawals (idempotent).     | Worker    |
-| POST /webhooks/{provider}                           | Gateway events.                                | Signature |
+| **Method and path**                                 | **Purpose**                                        | **Auth**  |
+|-----------------------------------------------------|----------------------------------------------------|-----------|
+| GET /wallet; GET /wallet/transactions               | Balance and statement.                             | Worker    |
+| GET/POST /bank-accounts; DELETE /bank-accounts/{id} | Manage payout accounts (resolved before save).     | Worker    |
+| POST /payouts; GET /payouts                         | Request and list withdrawals (idempotent).         | Worker    |
+| POST /webhooks/{provider}                           | Gateway events.                                    | Signature |
+| GET /banks; POST /bank-accounts/resolve             | Bank list and account-name resolution before save. | Worker    |
 
 ### Administration (staff)
 
-| **Method and path**                                                                | **Purpose**                                  | **Permission**       |
-|------------------------------------------------------------------------------------|----------------------------------------------|----------------------|
-| GET /admin/profiles; POST /admin/profiles/{id}/approve\|reject\|suspend\|reinstate | Profile review and moderation.               | profiles.review      |
-| GET /admin/verifications; POST /admin/verifications/{id}/approve\|reject           | KYC review queue.                            | verifications.review |
-| GET /admin/jobs; POST /admin/jobs/{id}/remove                                      | Job moderation.                              | jobs.moderate        |
-| GET /admin/contracts; GET /admin/payments; GET /admin/payouts                      | Operational read models.                     | finance.view         |
-| POST /admin/payouts/{id}/approve\|cancel                                           | Payout control (if manual approval adopted). | finance.manage       |
-| GET/PATCH /admin/config                                                            | Platform configuration.                      | config.manage        |
-| GET /admin/audit-logs                                                              | Audit trail.                                 | audit.view           |
-| GET/POST/PATCH /admin/categories                                                   | Catalog management.                          | catalog.manage       |
+| **Method and path**                                                                | **Purpose**                                    | **Permission**       |
+|------------------------------------------------------------------------------------|------------------------------------------------|----------------------|
+| GET /admin/profiles; POST /admin/profiles/{id}/approve\|reject\|suspend\|reinstate | Profile review and moderation.                 | profiles.review      |
+| GET /admin/verifications; POST /admin/verifications/{id}/approve\|reject           | KYC review queue.                              | verifications.review |
+| GET /admin/jobs; POST /admin/jobs/{id}/remove                                      | Job moderation.                                | jobs.moderate        |
+| GET /admin/contracts; GET /admin/payments; GET /admin/payouts                      | Operational read models.                       | finance.view         |
+| POST /admin/payouts/{id}/approve\|cancel                                           | Payout control (if manual approval adopted).   | finance.manage       |
+| GET/PATCH /admin/config                                                            | Platform configuration.                        | config.manage        |
+| GET /admin/audit-logs                                                              | Audit trail.                                   | audit.view           |
+| GET/POST/PATCH /admin/categories                                                   | Catalog management.                            | catalog.manage       |
+| GET /admin/dashboard                                                               | Counts for the console home.                   | dashboard.view       |
+| GET /admin/webhooks/failed; GET /admin/reconciliation                              | Failed webhooks and the reconciliation report. | payments.view        |
+| GET/POST/PATCH /admin/staff                                                        | Staff accounts and roles.                      | staff.manage         |
 
 ## 9.10 API Documentation
 
@@ -1447,7 +1463,7 @@ Staff log in with email and password followed by a mandatory OTP (Proposed). Sta
 | Webhooks                            | Signature required; per-IP throttle generous to avoid dropping legitimate bursts. |
 | General API                         | Default per-user and per-IP limits stored in Redis.                               |
 
-Numeric limits are configuration and are TBD.
+Numeric limits are configuration; planning values are in §6.13.
 
 ## 10.11 OWASP Top 10 Considerations
 
@@ -1784,10 +1800,11 @@ Input validation lives in FormRequest classes. Business-state validation (for ex
 
 ## 16.1 Document History
 
-| **Version** | **Date**      | **Summary**                                                                                                                                                                                                                         |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0         | October 2026  | Initial release. Establishes the GigsHive backend architecture on Laravel (modular monolith), MySQL, Redis and a REST API; provider abstraction for payments, KYC and SMS; escrow, wallet and payout design; engineering standards. |
-| 1.1         | November 2026 | Added job application submission: BR-16 to BR-18, proposal edit and attachment endpoints, glossary term, Proposals module update.                                                                                                   |
+| **Version**   | **Date**      | **Summary**                                                                                                                                                                                                                                                                                  |
+|---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.0           | October 2026  | Initial release. Establishes the GigsHive backend architecture on Laravel (modular monolith), MySQL, Redis and a REST API; provider abstraction for payments, KYC and SMS; escrow, wallet and payout design; engineering standards.                                                          |
+| 1.1           | November 2026 | Added job application submission: BR-16 to BR-18, proposal edit and attachment endpoints, glossary term, Proposals module update.                                                                                                                                                            |
+| 1.1 (aligned) | November 2026 | Aligned with Frontend v1.1 and the Architecture Decisions: endpoints added to §9.9 (own lists, profile and verification reads, signed URL, public config, phone verification, banks, console endpoints), BR-19, error codes, configuration values (§6.13), open items closed with decisions. |
 
 ## 16.2 Proposed Decisions Awaiting Confirmation
 
@@ -1804,36 +1821,40 @@ These choices are recommended in this document but have not been formally confir
 | PD-07  | Job returns to OPEN when its contract is cancelled before funding.                                               | §6.8         |
 | PD-08  | Append-only ledger with wallet and platform-revenue wallets; escrow as a distinct record with SETTLED semantics. | §6.11, §6.12 |
 | PD-09  | Pest + architecture tests; Larastan level 6+; coverage thresholds.                                               | §11          |
+| PD-10  | Architecture decisions D1 to D25 accepted by the engineering lead (docs/ARCHITECTURE_DECISIONS.md).              | All          |
 
 ## 16.3 Open Items
 
-| **\#** | **Open item**                                                                                                                         | **Impact**                          | **Decision owner**        |
-|--------|---------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------|---------------------------|
-| OI-01  | Fee model values and formulas (client fee, worker fee, subscriptions); rounding mode.                                                 | BR-25, §6.10, §6.13                 | Product owner             |
-| OI-02  | Review window length; revision limit; auto-release policy.                                                                            | BR-23, BR-24                        | Product owner             |
-| OI-03  | Refund policy, including whether the client fee is refundable.                                                                        | BR-36, §6.11                        | Product owner + legal     |
-| OI-04  | KYC provider; which identifiers are required for workers and for clients; whether client profiles need review.                        | §6.4, §6.5, §7.5                    | Product owner + tech lead |
-| OI-05  | Whether one user may hold both client and worker profiles.                                                                            | §3.3                                | Product owner             |
-| OI-06  | Payout processing: automatic or staff-approved; thresholds for dual approval.                                                         | §6.12, §10.12                       | Product owner + finance   |
-| OI-07  | SMS provider, email provider, object storage provider.                                                                                | §7.6–7.8                            | Tech lead                 |
-| OI-08  | Hosting provider, region, CI provider, error tracker, backup RPO/RTO.                                                                 | §12, §13                            | Tech lead                 |
-| OI-09  | Cookie-based SPA auth vs bearer tokens; token refresh strategy; frontend domains.                                                     | §10.3                               | Tech lead + frontend      |
-| OI-10  | Pre-publication moderation of jobs.                                                                                                   | §6.8                                | Product owner             |
-| OI-11  | Legal review: terms of service, privacy policy, data-protection obligations, and the escrow-holding model through a payment provider. | §6.11, §10.6                        | Owner + Nigerian counsel  |
-| OI-12  | PHP and Laravel versions to pin at project kickoff.                                                                                   | §4.4                                | Tech lead                 |
-| OI-13  | Numeric non-functional targets (availability, latency) and rate limits.                                                               | §2.9, §10.10                        | Tech lead                 |
-| OI-14  | Confirmation of the P0/P1/Later feature split.                                                                                        | §2.8; MVP Plan §3                   | Product owner             |
-| OI-15  | Pricing flow for job applications with no price (where the price is set before the contract is funded).                               | §6.9; DB Design OI-15               | Product owner             |
-| OI-16  | Screening-question and attachment limits; whether SHORTLISTED is needed.                                                              | §6.9, BR-17, BR-18; DB Design OI-16 | Product owner             |
+| **\#** | **Open item**                                                                                                                                                                                                                                            | **Impact**                          | **Decision owner**        |
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------|---------------------------|
+| OI-01  | Fee model values and formulas (client fee, worker fee, subscriptions); rounding mode. Planning values set (Architecture Decisions D14): worker fee 10 percent, client fee 0 percent, half-up rounding; all configuration.                                | BR-25, §6.10, §6.13                 | Product owner             |
+| OI-02  | Review window length; revision limit; auto-release policy. Decided: 7-day review window, 2 revisions, auto-release at window end.                                                                                                                        | BR-23, BR-24                        | Product owner             |
+| OI-03  | Refund policy, including whether the client fee is refundable. Decided: full escrow refund before any deliverable; client fee non-refundable once ACTIVE.                                                                                                | BR-36, §6.11                        | Product owner + legal     |
+| OI-04  | KYC provider; which identifiers are required for workers and for clients; whether client profiles need review. Decided: workers BVN or NIN plus ID document; clients no KYC and no review (ACTIVE after email verification); fake provider until chosen. | §6.4, §6.5, §7.5                    | Product owner + tech lead |
+| OI-05  | Whether one user may hold both client and worker profiles. Decided: allowed; one user may hold a client and a worker profile.                                                                                                                            | §3.3                                | Product owner             |
+| OI-06  | Payout processing: automatic or staff-approved; thresholds for dual approval. Decided: automatic payouts up to NGN 500,000; staff approval above that and for a new bank account's first payout.                                                         | §6.12, §10.12                       | Product owner + finance   |
+| OI-07  | SMS provider, email provider, object storage provider.                                                                                                                                                                                                   | §7.6–7.8                            | Tech lead                 |
+| OI-08  | Hosting provider, region, CI provider, error tracker, backup RPO/RTO.                                                                                                                                                                                    | §12, §13                            | Tech lead                 |
+| OI-09  | Cookie-based SPA auth vs bearer tokens; token refresh strategy; frontend domains. Decided: bearer tokens on the API; the web apps hold them server-side behind a session cookie.                                                                         | §10.3                               | Tech lead + frontend      |
+| OI-10  | Pre-publication moderation of jobs. Decided: pre-publication moderation off at launch (configuration switch).                                                                                                                                            | §6.8                                | Product owner             |
+| OI-11  | Legal review: terms of service, privacy policy, data-protection obligations, and the escrow-holding model through a payment provider. Counsel review before public launch.                                                                               | §6.11, §10.6                        | Owner + Nigerian counsel  |
+| OI-12  | PHP and Laravel versions to pin at project kickoff.                                                                                                                                                                                                      | §4.4                                | Tech lead                 |
+| OI-13  | Numeric non-functional targets (availability, latency) and rate limits.                                                                                                                                                                                  | §2.9, §10.10                        | Tech lead                 |
+| OI-14  | Confirmation of the P0/P1/Later feature split. Confirmed as documented.                                                                                                                                                                                  | §2.8; MVP Plan §3                   | Product owner             |
+| OI-15  | Pricing flow for job applications with no price (where the price is set before the contract is funded). Decided: the client supplies agreed_amount_kobo when accepting an unpriced application (BR-19); it becomes the contract amount.                  | §6.9; DB Design OI-15               | Product owner             |
+| OI-16  | Screening-question and attachment limits; whether SHORTLISTED is needed. Decided: 5 screening questions, 2,000 characters per answer, 5 files of 10 MB, 5 portfolio samples; no SHORTLISTED in the MVP.                                                  | §6.9, BR-17, BR-18; DB Design OI-16 | Product owner             |
 
 # Appendix A: Referenced Documents
 
-| **Document**                                  | **Version**               | **Use**                               |
-|-----------------------------------------------|---------------------------|---------------------------------------|
-| GigsHive Database Design Documentation        | 1.1                       | Authoritative schema reference.       |
-| GigsHive MVP Scope & Implementation Plan      | 1.1                       | Scope, slices, ownership, acceptance. |
-| Laravel documentation (release in use)        | Pinned at kickoff         | Framework reference.                  |
-| Payment provider API documentation (Paystack) | Current at implementation | Adapter implementation.               |
+| **Document**                                      | **Version**               | **Use**                                                                               |
+|---------------------------------------------------|---------------------------|---------------------------------------------------------------------------------------|
+| GigsHive Database Design Documentation            | 1.1                       | Authoritative schema reference.                                                       |
+| GigsHive MVP Scope & Implementation Plan          | 1.1                       | Scope, slices, ownership, acceptance.                                                 |
+| Laravel documentation (release in use)            | Pinned at kickoff         | Framework reference.                                                                  |
+| Payment provider API documentation (Paystack)     | Current at implementation | Adapter implementation.                                                               |
+| GigsHive Frontend Engineering Blueprint           | 1.1                       | Consumer of this API; Data and State Design Appendix C lists requests to the backend. |
+| GigsHive Frontend Data and State Design           | 1.1                       | Consumer of this API; Data and State Design Appendix C lists requests to the backend. |
+| GigsHive Frontend MVP Scope & Implementation Plan | 1.1                       | Consumer of this API; Data and State Design Appendix C lists requests to the backend. |
 
 ## Appendix B: Glossary
 

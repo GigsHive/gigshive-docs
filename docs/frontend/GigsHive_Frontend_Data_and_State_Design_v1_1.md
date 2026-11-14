@@ -1004,20 +1004,20 @@ This appendix keeps the frontend and the backend in step. C.1 maps every endpoin
 
 | # | Request | Needed for |
 |---|---|---|
-| R1 | Own-jobs filter on GET /jobs (for example mine=true) returning the owner projection. | My jobs list, Slice D. |
-| R2 | Own-proposals list (for example GET /proposals with mine=true). | My proposals, Slice E. |
-| R3 | Own profile read: owner projection with address, status_reason and suspended_until (GET /profiles/{id} or inside /me). | Profile edit and status banners, Slice B. |
-| R4 | /me returns abilities, staff permissions and profile summaries with status. | Guards and console navigation, Slice A. |
-| R5 | Own verification list: GET /profiles/{id}/verifications with status and last four characters only. | Verification centre, Slice C. |
-| R6 | Bank list and account-name resolution before save (GET /banks; POST /bank-accounts/resolve). | Bank account form, Slice G. |
-| R7 | POST /proposals/{id}/accept accepts agreed_amount_kobo, required when the proposal has no amount and validated against the job’s limits; returns the contract (OI-15). | Accept dialog, Slices E and H. |
-| R8 | Funding response shape: payment id, authorization URL and the allow-listed gateway hosts. | Funding dialog, Slice F. |
-| R9 | Signed URL endpoint for private media (GET /media/{id}/signed-url), and attachments returned on the proposal resource. | Application files, KYC documents, deliverables. |
-| R10 | Public configuration: upload limits, screening-question and attachment limits, review window and revision limit. | Forms and copy; avoids hard-coded limits. |
-| R11 | Console endpoints missing from §9.9: dashboard aggregates, failed webhooks, reconciliation report, staff accounts and roles. | Console Slice J. |
-| R12 | Phone verification: POST /auth/verify-phone and resend endpoints. | Account settings, Slice A. |
-| R13 | Profile categories on POST and PATCH /profiles (list with one primary). | Profile wizard, Slice B. |
-| R14 | Error codes for application cases (for example SCREENING_ANSWER_REQUIRED, QUESTIONS_LOCKED, ATTACHMENT_LIMIT_EXCEEDED) in the contract. | Form messaging, Slice E. |
+| R1 | Own-jobs filter on GET /jobs (for example mine=true) returning the owner projection. Accepted: added to Backend Blueprint §9.9. | My jobs list, Slice D. |
+| R2 | Own-proposals list (for example GET /proposals with mine=true). Accepted: added to Backend Blueprint §9.9. | My proposals, Slice E. |
+| R3 | Own profile read: owner projection with address, status_reason and suspended_until (GET /profiles/{id} or inside /me). Accepted: added to Backend Blueprint §9.9. | Profile edit and status banners, Slice B. |
+| R4 | /me returns abilities, staff permissions and profile summaries with status. Accepted: confirm in the OpenAPI document. | Guards and console navigation, Slice A. |
+| R5 | Own verification list: GET /profiles/{id}/verifications with status and last four characters only. Accepted: added to Backend Blueprint §9.9. | Verification centre, Slice C. |
+| R6 | Bank list and account-name resolution before save (GET /banks; POST /bank-accounts/resolve). Accepted: backend task GH-077. | Bank account form, Slice G. |
+| R7 | POST /proposals/{id}/accept accepts agreed_amount_kobo, required when the proposal has no amount and validated against the job’s limits; returns the contract (OI-15). Accepted: backend task GH-075. | Accept dialog, Slices E and H. |
+| R8 | Funding response shape: payment id, authorization URL and the allow-listed gateway hosts. Accepted: added to Backend Blueprint §9.9. | Funding dialog, Slice F. |
+| R9 | Signed URL endpoint for private media (GET /media/{id}/signed-url), and attachments returned on the proposal resource. Accepted: backend task GH-078. | Application files, KYC documents, deliverables. |
+| R10 | Public configuration: upload limits, screening-question and attachment limits, review window and revision limit. Accepted: backend task GH-076. | Forms and copy; avoids hard-coded limits. |
+| R11 | Console endpoints missing from §9.9: dashboard aggregates, failed webhooks, reconciliation report, staff accounts and roles. Accepted: added to Backend Blueprint §9.9. | Console Slice J. |
+| R12 | Phone verification: POST /auth/verify-phone and resend endpoints. Accepted: added to Backend Blueprint §9.9. | Account settings, Slice A. |
+| R13 | Profile categories on POST and PATCH /profiles (list with one primary). Accepted: added to Backend Blueprint §9.9. | Profile wizard, Slice B. |
+| R14 | Error codes for application cases (for example SCREENING_ANSWER_REQUIRED, QUESTIONS_LOCKED, ATTACHMENT_LIMIT_EXCEEDED, AGREED_AMOUNT_REQUIRED) in the contract. Accepted: added to Backend Blueprint §9.8. | Form messaging, Slice E. |
 
 
 ---

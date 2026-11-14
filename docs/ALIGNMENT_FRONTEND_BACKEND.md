@@ -1,5 +1,7 @@
 # Frontend and Backend Alignment (November 2026)
 
+> **Status (14 Nov 2026): applied.** Every change listed below is now in the backend documents (Blueprint §3.5 BR-19, §6.13, §9.8, §9.9; Database Design; MVP Plan tasks GH-075 to GH-078) and the frontend documents (Data and State Appendix C.2 shows each request as accepted). Both sets are v1.1 and agree.
+
 Frontend docs: v1.1 (`docs/frontend`). Backend docs: v1.1 (`docs/backend`).
 
 ## What was contradictory

@@ -299,17 +299,19 @@ Slice A: Identity and Administration Core
 | GH-016 | Staff accounts, role and permission seeding, staff login with OTP                       | Identity       | A         | GH-013         | L        |
 | GH-017 | Migrations: platform_configs, audit_logs, moderation_events                             | Administration | B         | GH-004         | S        |
 | GH-018 | Audit helper and cached configuration service with staff endpoints                      | Administration | B         | GH-017, GH-016 | M        |
+| GH-076 | Public configuration endpoint (GET /config/public) from platform_configs                | Administration | B         | GH-018         | S        |
 
 Slice B: Profiles, Media and Catalog
 
-| **ID** | **Task**                                                               | **Module** | **Owner** | **Depends on** | **Size** |
-|--------|------------------------------------------------------------------------|------------|-----------|----------------|----------|
-| GH-019 | Migrations: categories, profiles, profile_categories, media            | Profiles   | A         | GH-011         | M        |
-| GH-020 | Category seed, public tree endpoint, staff CRUD                        | Catalog    | A         | GH-019, GH-018 | M        |
-| GH-021 | Media service: validation, disks, signed URLs, cleanup job             | Media      | B         | GH-019         | L        |
-| GH-022 | Profile create/update with per-type attribute validation               | Profiles   | A         | GH-019         | L        |
-| GH-023 | Submit for review; staff approve, reject, suspend, reinstate (audited) | Profiles   | A         | GH-022, GH-018 | M        |
-| GH-024 | Public worker browse and view with safe Resources                      | Profiles   | A         | GH-023         | M        |
+| **ID** | **Task**                                                                                  | **Module** | **Owner** | **Depends on** | **Size** |
+|--------|-------------------------------------------------------------------------------------------|------------|-----------|----------------|----------|
+| GH-019 | Migrations: categories, profiles, profile_categories, media                               | Profiles   | A         | GH-011         | M        |
+| GH-020 | Category seed, public tree endpoint, staff CRUD                                           | Catalog    | A         | GH-019, GH-018 | M        |
+| GH-021 | Media service: validation, disks, signed URLs, cleanup job                                | Media      | B         | GH-019         | L        |
+| GH-022 | Profile create/update with per-type attribute validation                                  | Profiles   | A         | GH-019         | L        |
+| GH-023 | Submit for review; staff approve, reject, suspend, reinstate (audited)                    | Profiles   | A         | GH-022, GH-018 | M        |
+| GH-024 | Public worker browse and view with safe Resources                                         | Profiles   | A         | GH-023         | M        |
+| GH-078 | Signed-URL endpoint for private media (GET /media/{id}/signed-url) with visibility checks | Media      | B         | GH-021         | S        |
 
 Slice C: Verification
 
@@ -338,6 +340,7 @@ Slice E: Proposals
 | GH-035 | Client proposal list and reject; expiry on job closure                                               | Proposals  | A         | GH-034         | M        |
 | GH-073 | Application fields: screening answers, availability, portfolio samples; validation per BR-16, BR-17  | Proposals  | A         | GH-034         | M        |
 | GH-074 | Application attachments via Media (APPLICATION_ATTACHMENT) with limits and signed-URL access (BR-18) | Proposals  | B         | GH-033, GH-021 | M        |
+| GH-075 | Accept with agreed_amount_kobo for unpriced applications (BR-19); validation within job limits       | Proposals  | A         | GH-035         | S        |
 
 Slice F: Payment Foundation
 
@@ -351,12 +354,13 @@ Slice F: Payment Foundation
 
 Slice G: Wallet and Ledger
 
-| **ID** | **Task**                                                          | **Module** | **Owner** | **Depends on** | **Size** |
-|--------|-------------------------------------------------------------------|------------|-----------|----------------|----------|
-| GH-041 | Migrations: wallets, ledger_entries, bank_accounts, payouts       | Wallet     | B         | GH-036         | M        |
-| GH-042 | Wallet service: ledger-only credit/debit, row locking, invariants | Wallet     | B         | GH-041         | L        |
-| GH-043 | Bank accounts with gateway account-name resolution; encryption    | Wallet     | B         | GH-041, GH-009 | M        |
-| GH-044 | Nightly ledger verification command and concurrency tests         | Wallet     | B         | GH-042         | M        |
+| **ID** | **Task**                                                                                  | **Module** | **Owner** | **Depends on** | **Size** |
+|--------|-------------------------------------------------------------------------------------------|------------|-----------|----------------|----------|
+| GH-041 | Migrations: wallets, ledger_entries, bank_accounts, payouts                               | Wallet     | B         | GH-036         | M        |
+| GH-042 | Wallet service: ledger-only credit/debit, row locking, invariants                         | Wallet     | B         | GH-041         | L        |
+| GH-043 | Bank accounts with gateway account-name resolution; encryption                            | Wallet     | B         | GH-041, GH-009 | M        |
+| GH-044 | Nightly ledger verification command and concurrency tests                                 | Wallet     | B         | GH-042         | M        |
+| GH-077 | Bank list and account-name resolution endpoints (GET /banks, POST /bank-accounts/resolve) | Wallet     | B         | GH-043         | S        |
 
 Slice H: Contracts and Escrow
 
@@ -475,20 +479,20 @@ Domain events (for example ContractFunded, EscrowReleased, ProfileActivated) are
 
 11\. Acceptance Criteria
 
-| **Slice** | **Acceptance criteria**                                                                                                                                                                                                              |
-|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 0         | Pipeline green on an empty module; architecture test fails when a cross-module model import is introduced; fake providers resolve from configuration.                                                                                |
-| A         | A user can register, verify email, log in and out, reset a password. Tokens are revoked on password change. Staff must complete OTP. Configuration changes appear in the audit log.                                                  |
-| B         | A user can create and submit a profile; staff can approve, reject and suspend with reasons; public browse never exposes private fields; files upload with correct visibility.                                                        |
-| C         | A worker can submit verification; raw identity numbers are never stored; provider outage leaves the case in manual review; approval can activate the profile.                                                                        |
-| D         | An active client can post, publish and close jobs; discovery filters and search work with cursor pagination; staff can remove a job with a recorded reason.                                                                          |
-| E         | An active worker can submit, edit and withdraw one proposal or job application per job; ineligible users are rejected with correct error codes; the client can review and reject.                                                    |
-| F         | A payment can be initialised and completed in the sandbox; duplicate and out-of-order webhooks are safe; invalid signatures are rejected; stuck payments are reconciled.                                                             |
-| G         | Balances equal the ledger after all test scenarios, including concurrent postings; no wallet can go negative; bank names are resolved before save.                                                                                   |
-| H         | Accepting a proposal creates a contract with a fee snapshot; funding moves the contract to ACTIVE only after verified payment; approval and auto-release credit the worker exactly once; cancellation refunds per configured policy. |
-| I         | A payout reserves funds immediately; success, failure and reversal all leave consistent ledgers; duplicate requests do not create duplicate transfers.                                                                               |
-| J         | Staff can work every queue and see payments, escrow, payouts and failed webhooks; every staff action is audited.                                                                                                                     |
-| K         | The full money loop passes end to end on staging with sandbox accounts; security tests pass; runbook and OpenAPI are delivered; production readiness checklist is complete.                                                          |
+| **Slice** | **Acceptance criteria**                                                                                                                                                                                                                                         |
+|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 0         | Pipeline green on an empty module; architecture test fails when a cross-module model import is introduced; fake providers resolve from configuration.                                                                                                           |
+| A         | A user can register, verify email, log in and out, reset a password. Tokens are revoked on password change. Staff must complete OTP. Configuration changes appear in the audit log.                                                                             |
+| B         | A user can create and submit a profile; staff can approve, reject and suspend with reasons; public browse never exposes private fields; files upload with correct visibility.                                                                                   |
+| C         | A worker can submit verification; raw identity numbers are never stored; provider outage leaves the case in manual review; approval can activate the profile.                                                                                                   |
+| D         | An active client can post, publish and close jobs; discovery filters and search work with cursor pagination; staff can remove a job with a recorded reason.                                                                                                     |
+| E         | An active worker can submit, edit and withdraw one proposal or job application per job; ineligible users are rejected with correct error codes; the client can review and reject. Accepting an application without a price requires the client’s agreed amount. |
+| F         | A payment can be initialised and completed in the sandbox; duplicate and out-of-order webhooks are safe; invalid signatures are rejected; stuck payments are reconciled.                                                                                        |
+| G         | Balances equal the ledger after all test scenarios, including concurrent postings; no wallet can go negative; bank names are resolved before save.                                                                                                              |
+| H         | Accepting a proposal creates a contract with a fee snapshot; funding moves the contract to ACTIVE only after verified payment; approval and auto-release credit the worker exactly once; cancellation refunds per configured policy.                            |
+| I         | A payout reserves funds immediately; success, failure and reversal all leave consistent ledgers; duplicate requests do not create duplicate transfers.                                                                                                          |
+| J         | Staff can work every queue and see payments, escrow, payouts and failed webhooks; every staff action is audited.                                                                                                                                                |
+| K         | The full money loop passes end to end on staging with sandbox accounts; security tests pass; runbook and OpenAPI are delivered; production readiness checklist is complete.                                                                                     |
 
 12\. Risks and Mitigations
 
@@ -520,25 +524,26 @@ Domain events (for example ContractFunded, EscrowReleased, ProfileActivated) are
 
 These decisions unblock work. Without them, development proceeds with configuration placeholders and fakes, but the listed slice cannot be accepted.
 
-| **Decision**                                                                                               | **Needed before**                         | **Reference**                  |
-|------------------------------------------------------------------------------------------------------------|-------------------------------------------|--------------------------------|
-| PHP and Laravel versions to pin; hosting and CI provider                                                   | Slice 0                                   | Blueprint OI-08, OI-12         |
-| Confirm P0/P1/Later feature split                                                                          | Slice 0                                   | OI-14                          |
-| Pricing flow for unpriced job applications; attachment and screening limits; whether SHORTLISTED is needed | Slice E                                   | OI-15, OI-16 (Database Design) |
-| Whether a user may hold both profile types; client review policy; KYC requirements                         | Slice B                                   | OI-04, OI-05                   |
-| KYC provider                                                                                               | Slice C acceptance (fake used until then) | OI-04                          |
-| Token expiry and refresh; cookie vs bearer                                                                 | Slice A                                   | OI-09                          |
-| Fee model values and rounding; review window; revision limit                                               | Slice H                                   | OI-01, OI-02                   |
-| Refund policy including client fee                                                                         | Slice H (GH-050)                          | OI-03                          |
-| Payout approval model                                                                                      | Slice I                                   | OI-06                          |
-| SMS, email and storage providers                                                                           | Slice A acceptance (fakes until then)     | OI-07                          |
-| Legal review of escrow model and data protection                                                           | Before public launch                      | OI-11                          |
+| **Decision**                                                                                               | **Needed before**                         | **Reference**                                                            |
+|------------------------------------------------------------------------------------------------------------|-------------------------------------------|--------------------------------------------------------------------------|
+| PHP and Laravel versions to pin; hosting and CI provider                                                   | Slice 0                                   | Blueprint OI-08, OI-12 (decided: docs/ARCHITECTURE_DECISIONS.md)         |
+| Confirm P0/P1/Later feature split                                                                          | Slice 0                                   | OI-14 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| Pricing flow for unpriced job applications; attachment and screening limits; whether SHORTLISTED is needed | Slice E                                   | OI-15, OI-16 (Database Design) (decided: docs/ARCHITECTURE_DECISIONS.md) |
+| Whether a user may hold both profile types; client review policy; KYC requirements                         | Slice B                                   | OI-04, OI-05 (decided: docs/ARCHITECTURE_DECISIONS.md)                   |
+| KYC provider                                                                                               | Slice C acceptance (fake used until then) | OI-04 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| Token expiry and refresh; cookie vs bearer                                                                 | Slice A                                   | OI-09 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| Fee model values and rounding; review window; revision limit                                               | Slice H                                   | OI-01, OI-02 (decided: docs/ARCHITECTURE_DECISIONS.md)                   |
+| Refund policy including client fee                                                                         | Slice H (GH-050)                          | OI-03 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| Payout approval model                                                                                      | Slice I                                   | OI-06 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| SMS, email and storage providers                                                                           | Slice A acceptance (fakes until then)     | OI-07 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
+| Legal review of escrow model and data protection                                                           | Before public launch                      | OI-11 (decided: docs/ARCHITECTURE_DECISIONS.md)                          |
 
 14\. Changelog
 
-| **Version** | **Date**      | **Summary**                                                                                                                                                                                                 |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0 (Draft) | October 2026  | Initial draft. Defines MVP, priorities, module map, ownership, build slices (0, A–K, L–R), 72-task catalogue, cross-module interfaces, definition of done, acceptance criteria, risks and decisions needed. |
-| 1.1 (Draft) | November 2026 | Slice E extended for job application submission; GH-029, GH-033, GH-034 updated; GH-073, GH-074 added; new decision row.                                                                                    |
+| **Version**   | **Date**      | **Summary**                                                                                                                                                                                                 |
+|---------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.0 (Draft)   | October 2026  | Initial draft. Defines MVP, priorities, module map, ownership, build slices (0, A–K, L–R), 72-task catalogue, cross-module interfaces, definition of done, acceptance criteria, risks and decisions needed. |
+| 1.1 (Draft)   | November 2026 | Slice E extended for job application submission; GH-029, GH-033, GH-034 updated; GH-073, GH-074 added; new decision row.                                                                                    |
+| 1.1 (aligned) | November 2026 | Aligned with Frontend v1.1 and the Architecture Decisions: tasks GH-075 to GH-078 added, decisions in the table above are closed with planning defaults, Slice E acceptance updated.                        |
 
 **END OF GIGSHIVE MVP SCOPE & IMPLEMENTATION PLAN v1.1 (DRAFT)**

@@ -548,33 +548,33 @@ Not tables. JSON shapes inside profiles.attributes, validated per profile type a
 
 **Table:** contracts · **Priority:** P0 · The agreement created from an accepted proposal. Snapshots price, fees and rules.
 
-| **Field**               | **Type**      | **Notes**                                                           |
-|-------------------------|---------------|---------------------------------------------------------------------|
-| id                      | ULID          | PK                                                                  |
-| job_post_id             | ULID          | FK → job_posts                                                      |
-| proposal_id             | ULID          | FK → proposals. Unique.                                             |
-| client_profile_id       | ULID          | FK → profiles                                                       |
-| worker_profile_id       | ULID          | FK → profiles                                                       |
-| title                   | String(160)   | Snapshot of the job title.                                          |
-| scope_summary           | Text          | Nullable. Snapshot of the agreed scope.                             |
-| agreed_amount_kobo      | Kobo          | Price agreed with the worker.                                       |
-| client_fee_kobo         | Kobo          | Client-side service fee. Default 0. Snapshot (BR-25).               |
-| worker_fee_kobo         | Kobo          | Worker-side platform fee. Default 0. Snapshot.                      |
-| total_charge_kobo       | Kobo          | Amount the client pays = agreed + client fee.                       |
-| currency                | String(3)     | Default NGN.                                                        |
-| fee_config_snapshot     | JSON          | The fee parameters used at creation, for audit.                     |
-| status                  | Enum (string) | PENDING_FUNDING, ACTIVE, DELIVERED, COMPLETED, CANCELLED, DISPUTED. |
-| revision_limit          | SmallInt      | Snapshot of DEFAULT_REVISION_LIMIT.                                 |
-| revisions_used          | SmallInt      | Default 0.                                                          |
-| due_at                  | DateTime      | Nullable. Agreed delivery date.                                     |
-| funded_at               | DateTime      | Nullable.                                                           |
-| delivered_at            | DateTime      | Nullable. Latest delivery.                                          |
-| review_deadline_at      | DateTime      | Nullable. Set on delivery; drives auto-release (BR-23).             |
-| completed_at            | DateTime      | Nullable.                                                           |
-| cancelled_at            | DateTime      | Nullable.                                                           |
-| cancelled_by_profile_id | ULID          | FK → profiles. Nullable.                                            |
-| cancellation_reason     | String(500)   | Nullable.                                                           |
-| created_at / updated_at | DateTime      |                                                                     |
+| **Field**               | **Type**      | **Notes**                                                                                                                |
+|-------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------|
+| id                      | ULID          | PK                                                                                                                       |
+| job_post_id             | ULID          | FK → job_posts                                                                                                           |
+| proposal_id             | ULID          | FK → proposals. Unique.                                                                                                  |
+| client_profile_id       | ULID          | FK → profiles                                                                                                            |
+| worker_profile_id       | ULID          | FK → profiles                                                                                                            |
+| title                   | String(160)   | Snapshot of the job title.                                                                                               |
+| scope_summary           | Text          | Nullable. Snapshot of the agreed scope.                                                                                  |
+| agreed_amount_kobo      | Kobo          | Price agreed with the worker. For an application without a price, the amount the client supplied when accepting (BR-19). |
+| client_fee_kobo         | Kobo          | Client-side service fee. Default 0. Snapshot (BR-25).                                                                    |
+| worker_fee_kobo         | Kobo          | Worker-side platform fee. Default 0. Snapshot.                                                                           |
+| total_charge_kobo       | Kobo          | Amount the client pays = agreed + client fee.                                                                            |
+| currency                | String(3)     | Default NGN.                                                                                                             |
+| fee_config_snapshot     | JSON          | The fee parameters used at creation, for audit.                                                                          |
+| status                  | Enum (string) | PENDING_FUNDING, ACTIVE, DELIVERED, COMPLETED, CANCELLED, DISPUTED.                                                      |
+| revision_limit          | SmallInt      | Snapshot of DEFAULT_REVISION_LIMIT.                                                                                      |
+| revisions_used          | SmallInt      | Default 0.                                                                                                               |
+| due_at                  | DateTime      | Nullable. Agreed delivery date.                                                                                          |
+| funded_at               | DateTime      | Nullable.                                                                                                                |
+| delivered_at            | DateTime      | Nullable. Latest delivery.                                                                                               |
+| review_deadline_at      | DateTime      | Nullable. Set on delivery; drives auto-release (BR-23).                                                                  |
+| completed_at            | DateTime      | Nullable.                                                                                                                |
+| cancelled_at            | DateTime      | Nullable.                                                                                                                |
+| cancelled_by_profile_id | ULID          | FK → profiles. Nullable.                                                                                                 |
+| cancellation_reason     | String(500)   | Nullable.                                                                                                                |
+| created_at / updated_at | DateTime      |                                                                                                                          |
 
 **Keys, indexes and constraints**
 
@@ -1355,25 +1355,26 @@ Because tables reference each other, the schema owner keeps one ordered migratio
 
 # 6. Changelog
 
-| **Version** | **Date**      | **Summary**                                                                                                                                                                                                                                                                                                                                  |
-|-------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0 (Draft) | October 2026  | Initial release. Defines the MySQL schema for the GigsHive MVP and planned extensions: identity, profiles, KYC, media, catalog, jobs, proposals, contracts, payments, escrow, wallet, payouts, administration; P1 entities for notifications, messaging, reviews, disputes, support and subscriptions; reserved entities for later features. |
-| 1.1 (Draft) | November 2026 | Added job application submission: application_mode and screening_questions on job_posts; available_from, screening_answers, portfolio_media_ids on proposals; APPLICATION_ATTACHMENT media collection; §2.24; OI-15, OI-16.                                                                                                                  |
+| **Version**   | **Date**      | **Summary**                                                                                                                                                                                                                                                                                                                                  |
+|---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.0 (Draft)   | October 2026  | Initial release. Defines the MySQL schema for the GigsHive MVP and planned extensions: identity, profiles, KYC, media, catalog, jobs, proposals, contracts, payments, escrow, wallet, payouts, administration; P1 entities for notifications, messaging, reviews, disputes, support and subscriptions; reserved entities for later features. |
+| 1.1 (Draft)   | November 2026 | Added job application submission: application_mode and screening_questions on job_posts; available_from, screening_answers, portfolio_media_ids on proposals; APPLICATION_ATTACHMENT media collection; §2.24; OI-15, OI-16.                                                                                                                  |
+| 1.1 (aligned) | November 2026 | Aligned with Frontend v1.1 and the Architecture Decisions: open items closed with decisions, agreed_amount_kobo source clarified, configuration keys listed in Backend Blueprint §6.13.                                                                                                                                                      |
 
 # 7. Open Items Affecting the Schema
 
-| **\#** | **Open item**                                                                                                               | **Schema impact**                                                                                                              |
-|--------|-----------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| OI-01  | Fee formulas, rounding mode, whether worker or payout fees apply.                                                           | None to structure (fields exist); affects platform_configs values and tests.                                                   |
-| OI-03  | Refund policy, including client-fee refunds.                                                                                | escrow_holds.fee_recognised_kobo semantics; refund reason codes.                                                               |
-| OI-04  | KYC provider and required identifiers; client profile review.                                                               | kyc_verifications.verification_type values; profiles.status flow for clients.                                                  |
-| OI-05  | One user holding both profile types.                                                                                        | None (policy only).                                                                                                            |
-| OI-06  | Payout approval model.                                                                                                      | Use of payouts.approved\_\* fields.                                                                                            |
-| OI-09  | Token expiry and refresh.                                                                                                   | personal_access_tokens.expires_at usage; possibly a refresh-token table.                                                       |
-| OI-11  | Legal: retention periods, erasure, escrow model.                                                                            | Retention jobs; anonymisation approach.                                                                                        |
-| OI-14  | P0/P1/Later feature split.                                                                                                  | Which migrations are written first.                                                                                            |
-| OI-15  | Does accepting an APPLICATION job without a price need a client-entered price before funding, and where is it stored?       | contracts snapshot source (proposals.amount_kobo vs. an acceptance-time amount); possibly a nullable-to-set flow on proposals. |
-| OI-16  | Screening-question limits, attachment limits (count, size, types) and whether SHORTLISTED is needed as an applicant status. | Limits are configuration; SHORTLISTED would add a proposals.status value.                                                      |
+| **\#** | **Open item**                                                                                                               | **Schema impact**                                                                                                                                                                                                                                              |
+|--------|-----------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| OI-01  | Fee formulas, rounding mode, whether worker or payout fees apply.                                                           | None to structure (fields exist); affects platform_configs values and tests. Planning values set (Architecture Decisions D14): worker fee 10 percent, client fee 0 percent, half-up rounding; all configuration.                                               |
+| OI-03  | Refund policy, including client-fee refunds.                                                                                | escrow_holds.fee_recognised_kobo semantics; refund reason codes. Decided: full escrow refund before any deliverable; client fee non-refundable once ACTIVE.                                                                                                    |
+| OI-04  | KYC provider and required identifiers; client profile review.                                                               | kyc_verifications.verification_type values; profiles.status flow for clients. Decided: workers BVN or NIN plus ID document; clients no KYC and no review (ACTIVE after email verification); fake provider until chosen.                                        |
+| OI-05  | One user holding both profile types.                                                                                        | None (policy only). Decided: allowed; one user may hold a client and a worker profile.                                                                                                                                                                         |
+| OI-06  | Payout approval model.                                                                                                      | Use of payouts.approved\_\* fields. Decided: automatic payouts up to NGN 500,000; staff approval above that and for a new bank account's first payout.                                                                                                         |
+| OI-09  | Token expiry and refresh.                                                                                                   | personal_access_tokens.expires_at usage; possibly a refresh-token table. Decided: bearer tokens on the API; the web apps hold them server-side behind a session cookie.                                                                                        |
+| OI-11  | Legal: retention periods, erasure, escrow model.                                                                            | Retention jobs; anonymisation approach. Counsel review before public launch.                                                                                                                                                                                   |
+| OI-14  | P0/P1/Later feature split.                                                                                                  | Which migrations are written first. Confirmed as documented.                                                                                                                                                                                                   |
+| OI-15  | Does accepting an APPLICATION job without a price need a client-entered price before funding, and where is it stored?       | contracts snapshot source (proposals.amount_kobo vs. an acceptance-time amount); possibly a nullable-to-set flow on proposals. Decided: the client supplies agreed_amount_kobo when accepting an unpriced application (BR-19); it becomes the contract amount. |
+| OI-16  | Screening-question limits, attachment limits (count, size, types) and whether SHORTLISTED is needed as an applicant status. | Limits are configuration; SHORTLISTED would add a proposals.status value. Decided: 5 screening questions, 2,000 characters per answer, 5 files of 10 MB, 5 portfolio samples; no SHORTLISTED in the MVP.                                                       |
 
 # Appendix A: Enumerated Values
 

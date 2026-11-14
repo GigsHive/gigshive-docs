@@ -288,6 +288,7 @@ The frontend uses these rules to guide users and disable impossible actions. The
 | BR-16 Application mode | The composer lets the client choose priced proposals or applications before publishing, then shows the mode read-only. The proposal form requires price and delivery days only on priced jobs. |
 | BR-17 Screening questions | Up to five questions, each with a required flag. Required answers block submission. The editor is locked once the job has received a proposal. |
 | BR-18 Application files | Up to five portfolio samples (the worker’s own portfolio media) and up to five uploaded files. Files are private to the applicant, the job’s client and staff; they open through signed URLs. |
+| BR-19 Agreed amount | Accepting a proposal that has no amount requires the client to enter an agreed amount, positive and within the job’s limits. It is sent as agreed_amount_kobo and becomes the contract amount (backend task GH-075). |
 
 
 ### 3.5 Status Lifecycles as UI States
@@ -566,7 +567,7 @@ Each module below states its screens, the API it consumes, the states it must ha
 | Screens | Proposal or application form (cover letter; price and estimated days; availability date; answers to screening questions; portfolio samples; file attachments); my proposals; client proposal list with answers and files, accept and reject; edit while submitted; withdraw. |
 | Consumes | POST /jobs/{id}/proposals; PATCH /proposals/{id}; POST /proposals/{id}/attachments; GET /jobs/{id}/proposals; POST /proposals/{id}/accept, /reject, /withdraw. |
 | States to handle | SUBMITTED, ACCEPTED, REJECTED, WITHDRAWN (editable and resubmittable), EXPIRED; DUPLICATE_PROPOSAL, PROFILE_NOT_ACTIVE and not-verified errors with guidance; required answer missing (422); attachment upload failed after the proposal was saved (retry); questions locked after the first proposal. |
-| Rules reflected | BR-11 to BR-18. |
+| Rules reflected | BR-11 to BR-19. |
 | Notes | Accepting creates a contract on the server; on success the UI navigates to the new contract. Connects balance is shown only when subscriptions (P1) exist. The application is saved first and files upload afterwards, with progress and retry; a partly uploaded application is shown as submitted with an attachments notice. Accepting an application without a price asks the client for the agreed price in the accept dialog (OI-15 default, request R7). |
 
 

@@ -1,0 +1,44 @@
+# GigsHive Public Site Design
+
+The first screens to build and launch: the public pages that need no sign-in. Modern look with a floating pill navbar, a dark hero band with a hex texture, large rounded cards and soft shadows. Colours, fonts and logo come from `../../brand/`; every image comes from `../../brand/images/` and is mapped in `../../brand/images/README.md`.
+
+All jobs, names and prices in the design are sample content. Real data comes from the API (Frontend Data and State Design).
+
+## Pages
+
+| Page | Preview |
+|---|---|
+| Home | ![Home](previews/home.png) |
+| Find work | ![Find work](previews/find-work.png) |
+| Job details | ![Job details](previews/job-details.png) |
+| Worker profile | ![Worker profile](previews/worker-profile.png) |
+| How it works | ![How it works](previews/how-it-works.png) |
+| Sign in and join | ![Sign in and join](previews/sign-in-join.png) |
+| Home on a phone | ![Home on a phone](previews/home-phone.png) |
+| Image placement map | ![Image map](previews/image-map.png) |
+
+## How the design is kept
+
+- **Live canvas:** the working design is a Design canvas in Claude (private; the engineering lead shares it from the Share menu). It holds all pages side by side, with a shared floating header and footer so one change updates every page.
+- **In this repo:** `source/` has the same pages as `.dc.html` files plus `canvas.json` (the board layout). They are the design source, not the production code. The frontend team builds the real pages in `apps/web` using these as the reference. Image paths point to `brand/`.
+- **Previews:** the PNGs above are rendered from the source for quick review on GitHub.
+
+## Design rules the pages follow
+
+- **Floating navbar:** a white pill with a soft blur, 20 px from the top, logo left, links centre-left, Sign in and a honey "Join free" button right. In the app it is sticky. On phones it keeps the logo and Join free and moves links into a menu.
+- **Dark band:** each page starts with an ink band (#0F1626) with a honey glow and the hex texture; content cards overlap its bottom edge.
+- **Shapes:** big radii (24 to 48 px cards, pill buttons), soft shadows, small lift on hover.
+- **Colour use:** honey for the main button and highlights, ink for text and dark bands, blue only for links, green for verified.
+- **Accessibility:** real buttons, links and labelled inputs; text contrast at least 4.5:1; touch targets at least 44 px.
+
+## Build order
+
+1. Shared header, footer, buttons, cards, inputs (from `brand/tokens`).
+2. Home, How it works, Sign in and join.
+3. Find work, Job details (needs the jobs API).
+4. Worker profile (needs the public profile endpoint).
+
+## Notes
+
+- "Meet workers" on Home needs a public list of workers. The backend does not provide one yet, so treat it as optional until it exists.
+- "Sign in to send a proposal" on Job details becomes the proposal form once the user has a verified worker profile (Frontend Blueprint, Slice E).

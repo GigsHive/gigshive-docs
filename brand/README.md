@@ -19,6 +19,7 @@ A hexagon (a hive cell) holding a **G**. Honey amber is the brand colour; deep i
 | `favicon/` | `favicon.svg`, `favicon.ico`, PNG app icons (180, 192, 512, maskable 512), SVG sources |
 | `social/` | `og-image.svg` and `og-image.png` (1200x630) |
 | `icons/` | 69 individual SVG icons, `sprite.svg`, `icons.json` (name list) |
+| `images/` | Original SVG illustrations, avatars, portfolio art, empty states and a hex pattern, with a placement table (`images/README.md`) |
 | `preview.html` / `preview.png` | One-page overview of everything above |
 
 ## Colour

@@ -1,6 +1,6 @@
-# GigsHive Public Site Design
+# GigsHive Design: public site and signed-in app
 
-The first screens to build and launch: the public pages that need no sign-in. Modern look with a floating pill navbar, a dark hero band with a hex texture, large rounded cards and soft shadows. Colours, fonts and logo come from `../../brand/`; every image comes from `../../brand/images/` and is mapped in `../../brand/images/README.md`.
+The first screens to build and launch: the public pages that need no sign-in, followed by the signed-in screens for posting a job, proposals, contracts and the wallet. Modern look with a floating pill navbar, a dark hero band with a hex texture, large rounded cards and soft shadows. Colours, fonts and logo come from `../../brand/`; every image comes from `../../brand/images/` and is mapped in `../../brand/images/README.md`.
 
 All jobs, names and prices in the design are sample content. Real data comes from the API (Frontend Data and State Design).
 
@@ -16,6 +16,21 @@ All jobs, names and prices in the design are sample content. Real data comes fro
 | Sign in and join | ![Sign in and join](previews/sign-in-join.png) |
 | Home on a phone | ![Home on a phone](previews/home-phone.png) |
 | Image placement map | ![Image map](previews/image-map.png) |
+
+## Signed-in screens
+
+Shared components: `AppSidebar` (role `client` or `worker`, shows the profile switcher, one login with two profiles) and `AppTopbar`. Sample data only.
+
+| Screen | Preview | Notes |
+|---|---|---|
+| Dashboard | ![Dashboard](previews/app-dashboard.png) | Stats, items needing attention, my jobs |
+| Post a job | ![Post a job](previews/app-post-job.png) | Priced bid vs application; screening questions (up to 5) show for applications |
+| Proposals | ![Proposals](previews/app-proposals.png) | Accept dialog asks for the agreed amount when the applicant gave no price |
+| Send a proposal | ![Send a proposal](previews/app-apply.png) | Worker view: cover letter, price, days, screening answers, samples, files |
+| Contract | ![Contract](previews/app-contract.png) | PENDING_FUNDING, ACTIVE, SUBMITTED, COMPLETED; actions depend on stage and role |
+| Wallet | ![Wallet](previews/app-wallet.png) | Available and escrow balances, transactions, withdraw, bank accounts |
+
+Build the signed-in screens in `apps/web` after the public pages. Money is integer kobo in the API and formatted as naira in the UI.
 
 ## How the design is kept
 

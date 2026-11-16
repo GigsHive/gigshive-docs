@@ -1,28 +1,236 @@
 {
   "v": 3,
-  "createdOnFiles": { "v": 1, "at": "2026-11-15T07:10:00Z" },
-  "title": "GigsHive Public Site Design",
-  "launch": { "view": "canvas" },
-  "boards": {
-    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 4760, "title": "Home", "expand": "fill" },
-    "Jobs.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 2260, "title": "Find work", "expand": "fill" },
-    "Job.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 1690, "title": "Job details", "expand": "fill" },
-    "Profile.dc.html": { "x": 4560, "y": 0, "w": 1440, "h": 1670, "title": "Worker profile", "expand": "fill" },
-    "HowItWorks.dc.html": { "x": 0, "y": 4880, "w": 1440, "h": 2940, "title": "How it works", "expand": "fill" },
-    "Auth.dc.html": { "x": 1520, "y": 4880, "w": 1440, "h": 1000, "title": "Sign in and join", "expand": "fill", "is_interactive": true },
-    "MobileHome.dc.html": { "x": 3040, "y": 4880, "w": 390, "h": 3500, "title": "Home on a phone" },
-    "ImageMap.dc.html": { "x": 3510, "y": 4880, "w": 1440, "h": 4640, "title": "Image placement map", "expand": "fill" },
-    "SiteHeader.dc.html": { "x": 0, "y": 9640, "w": 1440, "h": 92, "title": "Component: floating header", "expand": "fill" },
-    "SiteFooter.dc.html": { "x": 1520, "y": 9640, "w": 1440, "h": 360, "title": "Component: site footer", "expand": "fill" }
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-15T07:10:00Z"
   },
-  "order": ["Main.dc.html", "Jobs.dc.html", "Job.dc.html", "Profile.dc.html", "HowItWorks.dc.html", "Auth.dc.html", "MobileHome.dc.html", "ImageMap.dc.html", "SiteHeader.dc.html", "SiteFooter.dc.html"],
+  "title": "GigsHive Public Site Design",
+  "launch": {
+    "view": "canvas"
+  },
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4760,
+      "title": "Home",
+      "expand": "fill"
+    },
+    "Jobs.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2260,
+      "title": "Find work",
+      "expand": "fill"
+    },
+    "Job.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1690,
+      "title": "Job details",
+      "expand": "fill"
+    },
+    "Profile.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1670,
+      "title": "Worker profile",
+      "expand": "fill"
+    },
+    "HowItWorks.dc.html": {
+      "x": 0,
+      "y": 4880,
+      "w": 1440,
+      "h": 2940,
+      "title": "How it works",
+      "expand": "fill"
+    },
+    "Auth.dc.html": {
+      "x": 1520,
+      "y": 4880,
+      "w": 1440,
+      "h": 1000,
+      "title": "Sign in and join",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MobileHome.dc.html": {
+      "x": 3040,
+      "y": 4880,
+      "w": 390,
+      "h": 3500,
+      "title": "Home on a phone"
+    },
+    "ImageMap.dc.html": {
+      "x": 3510,
+      "y": 4880,
+      "w": 1440,
+      "h": 4640,
+      "title": "Image placement map",
+      "expand": "fill"
+    },
+    "SiteHeader.dc.html": {
+      "x": 0,
+      "y": 13050,
+      "w": 1440,
+      "h": 92,
+      "title": "Component: floating header",
+      "expand": "fill"
+    },
+    "SiteFooter.dc.html": {
+      "x": 1520,
+      "y": 13050,
+      "w": 1440,
+      "h": 360,
+      "title": "Component: site footer",
+      "expand": "fill"
+    },
+    "Dashboard.dc.html": {
+      "x": 0,
+      "y": 9640,
+      "w": 1440,
+      "h": 1200,
+      "title": "Client dashboard",
+      "expand": "fill"
+    },
+    "PostJob.dc.html": {
+      "x": 1520,
+      "y": 9640,
+      "w": 1440,
+      "h": 1360,
+      "title": "Post a job",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Proposals.dc.html": {
+      "x": 3040,
+      "y": 9640,
+      "w": 1440,
+      "h": 920,
+      "title": "Review proposals",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Apply.dc.html": {
+      "x": 4560,
+      "y": 9640,
+      "w": 1440,
+      "h": 1810,
+      "title": "Send a proposal (worker)",
+      "expand": "fill"
+    },
+    "Contract.dc.html": {
+      "x": 0,
+      "y": 11570,
+      "w": 1440,
+      "h": 950,
+      "title": "Contract",
+      "expand": "fill"
+    },
+    "Wallet.dc.html": {
+      "x": 1520,
+      "y": 11570,
+      "w": 1440,
+      "h": 1360,
+      "title": "Wallet",
+      "expand": "fill"
+    },
+    "AppSidebar.dc.html": {
+      "x": 3040,
+      "y": 13050,
+      "w": 264,
+      "h": 900,
+      "title": "Component: app sidebar"
+    },
+    "AppTopbar.dc.html": {
+      "x": 3380,
+      "y": 13050,
+      "w": 1100,
+      "h": 64,
+      "title": "Component: app top bar",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Jobs.dc.html",
+    "Job.dc.html",
+    "Profile.dc.html",
+    "HowItWorks.dc.html",
+    "Auth.dc.html",
+    "MobileHome.dc.html",
+    "ImageMap.dc.html",
+    "Dashboard.dc.html",
+    "PostJob.dc.html",
+    "Proposals.dc.html",
+    "Apply.dc.html",
+    "Contract.dc.html",
+    "Wallet.dc.html",
+    "SiteHeader.dc.html",
+    "SiteFooter.dc.html",
+    "AppSidebar.dc.html",
+    "AppTopbar.dc.html"
+  ],
   "notes": {
-    "title": { "x": 0, "y": -300, "text": "GigsHive public site: pages to build and launch first", "kind": "title1", "maxW": 5900 },
-    "sample": { "x": 6080, "y": 0, "w": 340, "text": "All jobs, names and numbers on these pages are sample content. The real data comes from the API (see Data and State Design). Header and footer are shared components at the bottom: change them once and every page follows.", "fill": "orange", "size": "s" },
-    "tokens": { "x": 6080, "y": 300, "w": 340, "text": "Colours, fonts and the logo come from brand/ in the repo: honey #F5A000, ink #0F1626, Inter for text, Poppins for the wordmark.", "fill": "blue", "size": "s" },
-    "navnote": { "x": 6080, "y": 600, "w": 340, "text": "Floating navbar: in the app it is sticky at the top with a 20 px gap, a pill shape and a soft blur. On phones it keeps the logo and Join free, and moves the links into a menu.", "fill": "green", "size": "s" },
-    "imgnote": { "x": 6080, "y": 900, "w": 340, "text": "Images: see the Image placement map board. Every image in the pages has a data-slot ID that matches the map and the files in brand/images.", "fill": "purple", "size": "s" },
-    "featured": { "x": 6080, "y": 1200, "w": 340, "text": "Home section \"Meet workers\" needs a public list of workers. The backend does not offer that yet, so treat it as optional until it is added.", "fill": "red", "size": "s" }
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "GigsHive: public site and signed-in app screens",
+      "kind": "title1",
+      "maxW": 5900
+    },
+    "sample": {
+      "x": 6080,
+      "y": 0,
+      "w": 340,
+      "text": "All jobs, names and numbers on these pages are sample content. The real data comes from the API (see Data and State Design). Header and footer are shared components at the bottom: change them once and every page follows.",
+      "fill": "orange",
+      "size": "s"
+    },
+    "tokens": {
+      "x": 6080,
+      "y": 300,
+      "w": 340,
+      "text": "Colours, fonts and the logo come from brand/ in the repo: honey #F5A000, ink #0F1626, Inter for text, Poppins for the wordmark.",
+      "fill": "blue",
+      "size": "s"
+    },
+    "navnote": {
+      "x": 6080,
+      "y": 600,
+      "w": 340,
+      "text": "Floating navbar: in the app it is sticky at the top with a 20 px gap, a pill shape and a soft blur. On phones it keeps the logo and Join free, and moves the links into a menu.",
+      "fill": "green",
+      "size": "s"
+    },
+    "imgnote": {
+      "x": 6080,
+      "y": 900,
+      "w": 340,
+      "text": "Images: see the Image placement map board. Every image in the pages has a data-slot ID that matches the map and the files in brand/images.",
+      "fill": "purple",
+      "size": "s"
+    },
+    "featured": {
+      "x": 6080,
+      "y": 1200,
+      "w": 340,
+      "text": "Home section \"Meet workers\" needs a public list of workers. The backend does not offer that yet, so treat it as optional until it is added.",
+      "fill": "red",
+      "size": "s"
+    },
+    "app": {
+      "x": 6080,
+      "y": 9640,
+      "w": 340,
+      "text": "Signed-in screens (rows below the public pages). Sidebar and top bar are shared components. Sample data only. Post a job and Proposals are interactive: switch application mode, open the Accept dialog.",
+      "fill": "green",
+      "size": "s"
+    }
   },
   "designSystems": []
 }

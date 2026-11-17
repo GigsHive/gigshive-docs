@@ -46,6 +46,17 @@ Flow: Sign in or Create account (three steps: account, goal, verify email; every
 
 The client dashboard is in the table above. Naming: the UI says Client and Worker, matching the API. Marketing copy can say creators or artisans.
 
+## Pages, system pages and errors
+
+See [PAGES_AND_ERRORS.md](PAGES_AND_ERRORS.md) for the full list of pages to build and the production error rule.
+
+| Page | Preview |
+|---|---|
+| 404 | ![404](previews/sys-404.png) |
+| 500 | ![500](previews/sys-500.png) |
+| 503 | ![503](previews/sys-503.png) |
+| 403 | ![403](previews/sys-403.png) |
+
 ## How the design is kept
 
 - **Live canvas:** the working design is a Design canvas in Claude (private; the engineering lead shares it from the Share menu). It holds all pages side by side, with a shared floating header and footer so one change updates every page.

@@ -13,7 +13,7 @@ What the frontend builds, and what users see when something fails. This extends 
 | / | Home | P0 | Done |
 | /jobs, /jobs/[id] | Find work, job details | P0 | Done |
 | /workers/[id] | Worker profile | P0 | Done |
-| /workers | Browse workers | P1 | Needs a public workers list in the API |
+| /workers | Browse workers | P1 | Done. Needs a public workers list in the API |
 | /how-it-works | How it works | P0 | Done |
 | /safety | Safety: verification and payment held until approval, in plain words | P0 | Done |
 | /fees | Fees and how payment works. Values come from the API | P0 | Done |
@@ -24,13 +24,27 @@ What the frontend builds, and what users see when something fails. This extends 
 
 **Account**: /login and /register (done, same card height, three-step sign up), /verify-email (done as step 3), /forgot-password and /reset-password (done, four screens).
 
-**Signed in**: onboarding and ID check, dashboards (client and worker), post a job, proposals, apply, contract, wallet (all done). Still to design: payment return with polling, account settings, proposals and contracts lists, and the P1 areas (notifications, messages, disputes, reviews).
+**Signed in**: onboarding and ID check, dashboards (client and worker), post a job, proposals, apply, contract, wallet (all done). Also done: payment return with polling, account settings, my proposals and the contracts list. Not designed (P1, after launch): notifications, messages, disputes, reviews.
 
-**Admin app (apps/admin)**: overview done. To design: staff sign in with code, review and operations queues (verifications, payouts, profiles, jobs, contracts, payments), config, audit logs, categories, staff.
+**Admin app (apps/admin)**: overview, staff sign in with code, verification review, payouts, and config, categories, audit logs and staff (done). The profiles, jobs, contracts and payments queues use the same table and detail pattern as verifications and payouts.
 
 **System pages (done)**: 404 not found, 403 access denied, 500 something went wrong (with a reference), 503 maintenance and offline.
 
 Also needed for launch, no design: favicon and social card (in brand/), robots.txt, sitemap.xml, page titles and descriptions per page, and a cookie or privacy notice if analytics is used.
+
+### Remaining screens
+
+| Screen | Preview |
+|---|---|
+| Browse workers | ![Workers](previews/workers.png) |
+| Payment return | ![Payment return](previews/payment-return.png) |
+| Account settings | ![Settings](previews/settings.png) |
+| My proposals | ![My proposals](previews/my-proposals.png) |
+| Contracts list | ![Contracts](previews/contracts.png) |
+| Admin sign in | ![Admin login](previews/admin-login.png) |
+| Admin verifications | ![Admin verifications](previews/admin-verifications.png) |
+| Admin payouts | ![Admin payouts](previews/admin-payouts.png) |
+| Admin config, categories, audit, staff | ![Admin settings](previews/admin-settings.png) |
 
 ### Content pages
 

@@ -75,7 +75,7 @@
     },
     "SiteHeader.dc.html": {
       "x": 0,
-      "y": 21940,
+      "y": 23630,
       "w": 1440,
       "h": 92,
       "title": "Component: floating header",
@@ -83,7 +83,7 @@
     },
     "SiteFooter.dc.html": {
       "x": 1520,
-      "y": 21940,
+      "y": 23630,
       "w": 1440,
       "h": 360,
       "title": "Component: site footer",
@@ -141,14 +141,14 @@
     },
     "AppSidebar.dc.html": {
       "x": 3040,
-      "y": 21940,
+      "y": 23630,
       "w": 264,
       "h": 900,
       "title": "Component: app sidebar"
     },
     "AppTopbar.dc.html": {
       "x": 3380,
-      "y": 21940,
+      "y": 23630,
       "w": 1100,
       "h": 64,
       "title": "Component: app top bar",
@@ -190,7 +190,7 @@
     },
     "AdminSidebar.dc.html": {
       "x": 4560,
-      "y": 21940,
+      "y": 23630,
       "w": 264,
       "h": 900,
       "title": "Component: admin sidebar"
@@ -305,6 +305,83 @@
       "title": "Password recovery (interactive)",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Workers.dc.html": {
+      "x": 4560,
+      "y": 19870,
+      "w": 1440,
+      "h": 1530,
+      "title": "Browse workers",
+      "expand": "fill"
+    },
+    "PaymentReturn.dc.html": {
+      "x": 0,
+      "y": 21520,
+      "w": 1440,
+      "h": 900,
+      "title": "Payment return (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Settings.dc.html": {
+      "x": 1520,
+      "y": 21520,
+      "w": 1440,
+      "h": 920,
+      "title": "Account settings",
+      "expand": "fill"
+    },
+    "MyProposals.dc.html": {
+      "x": 3040,
+      "y": 21520,
+      "w": 1440,
+      "h": 970,
+      "title": "My proposals (worker)",
+      "expand": "fill"
+    },
+    "Contracts.dc.html": {
+      "x": 4560,
+      "y": 21520,
+      "w": 1440,
+      "h": 900,
+      "title": "Contracts list",
+      "expand": "fill"
+    },
+    "AdminLogin.dc.html": {
+      "x": 0,
+      "y": 22610,
+      "w": 1440,
+      "h": 900,
+      "title": "Admin: staff sign in (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminVerifications.dc.html": {
+      "x": 1520,
+      "y": 22610,
+      "w": 1440,
+      "h": 900,
+      "title": "Admin: verifications review (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminPayouts.dc.html": {
+      "x": 3040,
+      "y": 22610,
+      "w": 1440,
+      "h": 900,
+      "title": "Admin: payouts (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminSettings.dc.html": {
+      "x": 4560,
+      "y": 22610,
+      "w": 1440,
+      "h": 900,
+      "title": "Admin: config, categories, audit, staff (interactive)",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -339,6 +416,15 @@
     "Legal.dc.html",
     "About.dc.html",
     "Recover.dc.html",
+    "Workers.dc.html",
+    "PaymentReturn.dc.html",
+    "Settings.dc.html",
+    "MyProposals.dc.html",
+    "Contracts.dc.html",
+    "AdminLogin.dc.html",
+    "AdminVerifications.dc.html",
+    "AdminPayouts.dc.html",
+    "AdminSettings.dc.html",
     "SiteHeader.dc.html",
     "SiteFooter.dc.html",
     "AppSidebar.dc.html",

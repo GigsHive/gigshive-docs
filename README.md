@@ -4,6 +4,8 @@ Documentation, product requirements, architecture, business rules, and technical
 
 ## Current documents (v1.1, November 2026)
 
+**New to the project? Read [`docs/START_HERE.md`](docs/START_HERE.md) first.**
+
 - `docs/frontend/`: Frontend Engineering Blueprint, Data and State Design, MVP Scope and Implementation Plan (Markdown and PDF).
 - `docs/backend/`: Backend Engineering Blueprint, Database Design, MVP Scope and Implementation Plan (Markdown and original Word files).
 - `design/public-site/`: UI design for the public pages (previews, source, image map). Start with its README.

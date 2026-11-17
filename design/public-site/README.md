@@ -32,6 +32,20 @@ Shared components: `AppSidebar` (role `client` or `worker`, shows the profile sw
 
 Build the signed-in screens in `apps/web` after the public pages. Money is integer kobo in the API and formatted as naira in the UI.
 
+## Sign up, ID check and the three dashboards
+
+Flow: Sign in or Create account (three steps: account, goal, verify email; every step has the same card height as Sign in), then onboarding for the chosen profile, then that profile's dashboard.
+
+| Screen | Preview | Notes |
+|---|---|---|
+| Sign in and create account | ![Sign in](previews/sign-in-join.png) ![Step 1](previews/join-step-1.png) ![Step 2](previews/join-step-2.png) ![Step 3](previews/join-step-3.png) | Fixed 640 px card, so the layout does not jump between tabs and steps |
+| Worker onboarding | ![Profile](previews/onboard-worker-1.png) ![ID](previews/onboard-worker-2.png) ![Status](previews/onboard-worker-3.png) | Profile, then BVN or NIN plus a government ID photo (write-only identifier), then status: In review, Verified, Rejected with reason |
+| Client onboarding | ![Client](previews/onboard-client-1.png) ![Done](previews/onboard-client-3.png) | No ID check for clients (OI-04). CAC number is optional |
+| Worker dashboard | ![Worker dashboard](previews/app-dashboard-worker.png) | Verification banner, active work, proposals, jobs for you |
+| Admin dashboard | ![Admin dashboard](previews/admin-dashboard.png) | Staff app (`apps/admin`): verification queue, payout approvals, activity. Has its own sidebar |
+
+The client dashboard is in the table above. Naming: the UI says Client and Worker, matching the API. Marketing copy can say creators or artisans.
+
 ## How the design is kept
 
 - **Live canvas:** the working design is a Design canvas in Claude (private; the engineering lead shares it from the Share menu). It holds all pages side by side, with a shared floating header and footer so one change updates every page.

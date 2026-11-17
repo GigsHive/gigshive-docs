@@ -53,7 +53,7 @@
       "x": 1520,
       "y": 4880,
       "w": 1440,
-      "h": 1000,
+      "h": 900,
       "title": "Sign in and join",
       "expand": "fill",
       "is_interactive": true
@@ -75,7 +75,7 @@
     },
     "SiteHeader.dc.html": {
       "x": 0,
-      "y": 13050,
+      "y": 14580,
       "w": 1440,
       "h": 92,
       "title": "Component: floating header",
@@ -83,7 +83,7 @@
     },
     "SiteFooter.dc.html": {
       "x": 1520,
-      "y": 13050,
+      "y": 14580,
       "w": 1440,
       "h": 360,
       "title": "Component: site footer",
@@ -94,7 +94,7 @@
       "y": 9640,
       "w": 1440,
       "h": 1200,
-      "title": "Client dashboard",
+      "title": "Dashboard: client",
       "expand": "fill"
     },
     "PostJob.dc.html": {
@@ -141,18 +141,59 @@
     },
     "AppSidebar.dc.html": {
       "x": 3040,
-      "y": 13050,
+      "y": 14580,
       "w": 264,
       "h": 900,
       "title": "Component: app sidebar"
     },
     "AppTopbar.dc.html": {
       "x": 3380,
-      "y": 13050,
+      "y": 14580,
       "w": 1100,
       "h": 64,
       "title": "Component: app top bar",
       "expand": "fill"
+    },
+    "OnboardWorker.dc.html": {
+      "x": 3040,
+      "y": 11570,
+      "w": 1440,
+      "h": 960,
+      "title": "Onboarding: worker (profile, ID check)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "OnboardClient.dc.html": {
+      "x": 4560,
+      "y": 11570,
+      "w": 1440,
+      "h": 960,
+      "title": "Onboarding: client",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DashboardWorker.dc.html": {
+      "x": 0,
+      "y": 13050,
+      "w": 1440,
+      "h": 1410,
+      "title": "Dashboard: worker",
+      "expand": "fill"
+    },
+    "AdminDashboard.dc.html": {
+      "x": 1520,
+      "y": 13050,
+      "w": 1440,
+      "h": 1200,
+      "title": "Dashboard: admin (staff app)",
+      "expand": "fill"
+    },
+    "AdminSidebar.dc.html": {
+      "x": 4560,
+      "y": 14580,
+      "w": 264,
+      "h": 900,
+      "title": "Component: admin sidebar"
     }
   },
   "order": [
@@ -170,10 +211,15 @@
     "Apply.dc.html",
     "Contract.dc.html",
     "Wallet.dc.html",
+    "OnboardWorker.dc.html",
+    "OnboardClient.dc.html",
+    "DashboardWorker.dc.html",
+    "AdminDashboard.dc.html",
     "SiteHeader.dc.html",
     "SiteFooter.dc.html",
     "AppSidebar.dc.html",
-    "AppTopbar.dc.html"
+    "AppTopbar.dc.html",
+    "AdminSidebar.dc.html"
   ],
   "notes": {
     "title": {
@@ -227,8 +273,16 @@
       "x": 6080,
       "y": 9640,
       "w": 340,
-      "text": "Signed-in screens (rows below the public pages). Sidebar and top bar are shared components. Sample data only. Post a job and Proposals are interactive: switch application mode, open the Accept dialog.",
+      "text": "Signed-in screens. Flow: Sign in or Create account (3 steps, same height), then Onboarding (worker: profile and ID check; client: no ID check), then the dashboard for that role. Three dashboards: client, worker, and the staff admin app. Sample data only.",
       "fill": "green",
+      "size": "s"
+    },
+    "roles": {
+      "x": 6080,
+      "y": 9940,
+      "w": 340,
+      "text": "Naming: the UI says Client (anyone who hires, person or company) and Worker (anyone who does the work). These match the API. Marketing copy can still say creators or artisans.",
+      "fill": "blue",
       "size": "s"
     }
   },

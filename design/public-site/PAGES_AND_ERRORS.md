@@ -15,14 +15,14 @@ What the frontend builds, and what users see when something fails. This extends 
 | /workers/[id] | Worker profile | P0 | Done |
 | /workers | Browse workers | P1 | Needs a public workers list in the API |
 | /how-it-works | How it works | P0 | Done |
-| /safety | Safety: verification and payment held until approval, in plain words | P0 | To design (content page) |
-| /fees | Fees and how payment works. Values come from the API | P0 | To design (content page) |
-| /help | Help and FAQ | P0 | To design |
-| /contact | Contact support | P0 | To design |
-| /about | About | P1 | To design (content page) |
-| /terms, /privacy | Terms and Privacy | P0 | To design (one reading template). Legal text comes from the company |
+| /safety | Safety: verification and payment held until approval, in plain words | P0 | Done |
+| /fees | Fees and how payment works. Values come from the API | P0 | Done |
+| /help | Help and FAQ | P0 | Done |
+| /contact | Contact support | P0 | Done |
+| /about | About | P1 | Done |
+| /terms, /privacy | Terms and Privacy | P0 | Done (Terms and Privacy tabs). Legal text comes from the company |
 
-**Account**: /login and /register (done, same card height, three-step sign up), /verify-email (done as step 3), /forgot-password and /reset-password (to design).
+**Account**: /login and /register (done, same card height, three-step sign up), /verify-email (done as step 3), /forgot-password and /reset-password (done, four screens).
 
 **Signed in**: onboarding and ID check, dashboards (client and worker), post a job, proposals, apply, contract, wallet (all done). Still to design: payment return with polling, account settings, proposals and contracts lists, and the P1 areas (notifications, messages, disputes, reviews).
 
@@ -31,6 +31,20 @@ What the frontend builds, and what users see when something fails. This extends 
 **System pages (done)**: 404 not found, 403 access denied, 500 something went wrong (with a reference), 503 maintenance and offline.
 
 Also needed for launch, no design: favicon and social card (in brand/), robots.txt, sitemap.xml, page titles and descriptions per page, and a cookie or privacy notice if analytics is used.
+
+### Content pages
+
+| Page | Preview |
+|---|---|
+| Safety | ![Safety](previews/pub-safety.png) |
+| Fees | ![Fees](previews/pub-fees.png) |
+| Help | ![Help](previews/pub-help.png) |
+| Contact | ![Contact](previews/pub-contact.png) |
+| Terms and Privacy | ![Legal](previews/pub-legal.png) |
+| About | ![About](previews/pub-about.png) |
+| Password recovery | ![Recover](previews/pub-recover.png) |
+
+Content notes: fee numbers on the Fees page are a sample and must come from the API. The support email is a placeholder. Legal text is placeholder until the company supplies it. Wording about payment is factual (held until approval) and makes no legal claims.
 
 ## Error rule
 

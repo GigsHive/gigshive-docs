@@ -75,7 +75,7 @@
     },
     "SiteHeader.dc.html": {
       "x": 0,
-      "y": 18130,
+      "y": 21940,
       "w": 1440,
       "h": 92,
       "title": "Component: floating header",
@@ -83,7 +83,7 @@
     },
     "SiteFooter.dc.html": {
       "x": 1520,
-      "y": 18130,
+      "y": 21940,
       "w": 1440,
       "h": 360,
       "title": "Component: site footer",
@@ -141,14 +141,14 @@
     },
     "AppSidebar.dc.html": {
       "x": 3040,
-      "y": 18130,
+      "y": 21940,
       "w": 264,
       "h": 900,
       "title": "Component: app sidebar"
     },
     "AppTopbar.dc.html": {
       "x": 3380,
-      "y": 18130,
+      "y": 21940,
       "w": 1100,
       "h": 64,
       "title": "Component: app top bar",
@@ -190,7 +190,7 @@
     },
     "AdminSidebar.dc.html": {
       "x": 4560,
-      "y": 18130,
+      "y": 21940,
       "w": 264,
       "h": 900,
       "title": "Component: admin sidebar"
@@ -242,6 +242,69 @@
       "h": 2250,
       "title": "Page inventory (what to build)",
       "expand": "fill"
+    },
+    "Safety.dc.html": {
+      "x": 0,
+      "y": 17480,
+      "w": 1440,
+      "h": 2270,
+      "title": "Safety",
+      "expand": "fill",
+      "is_interactive": false
+    },
+    "Fees.dc.html": {
+      "x": 1520,
+      "y": 17480,
+      "w": 1440,
+      "h": 1930,
+      "title": "Fees and payment",
+      "expand": "fill",
+      "is_interactive": false
+    },
+    "Help.dc.html": {
+      "x": 3040,
+      "y": 17480,
+      "w": 1440,
+      "h": 1960,
+      "title": "Help centre (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Contact.dc.html": {
+      "x": 4560,
+      "y": 17480,
+      "w": 1440,
+      "h": 1450,
+      "title": "Contact",
+      "expand": "fill",
+      "is_interactive": false
+    },
+    "Legal.dc.html": {
+      "x": 0,
+      "y": 19870,
+      "w": 1440,
+      "h": 1950,
+      "title": "Terms and Privacy (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "About.dc.html": {
+      "x": 1520,
+      "y": 19870,
+      "w": 1440,
+      "h": 1890,
+      "title": "About",
+      "expand": "fill",
+      "is_interactive": false
+    },
+    "Recover.dc.html": {
+      "x": 3040,
+      "y": 19870,
+      "w": 1440,
+      "h": 900,
+      "title": "Password recovery (interactive)",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -269,6 +332,13 @@
     "AccessDenied.dc.html",
     "ErrorStates.dc.html",
     "PageInventory.dc.html",
+    "Safety.dc.html",
+    "Fees.dc.html",
+    "Help.dc.html",
+    "Contact.dc.html",
+    "Legal.dc.html",
+    "About.dc.html",
+    "Recover.dc.html",
     "SiteHeader.dc.html",
     "SiteFooter.dc.html",
     "AppSidebar.dc.html",

@@ -82,3 +82,11 @@ Decided by Backend A unless stated. Dates are 2026.
 | D-037 | 073 | Screening answers must cover every required question on the job and may answer only the job's own questions. Blank answers are rejected, not dropped. Stored in the job's question order. | BR-17. | Blueprint 6.9 | Implemented |
 | D-038 | 073 | A proposal can carry `available_from` (not in the past) and up to 5 `portfolio_media_ids`. Each sample must be a PORTFOLIO file owned by the worker's own profile. | OI-16 sets 5 portfolio samples. | Blueprint 6.9, DB design (proposals) | Implemented |
 | D-039 | all | The audit redactor blanks any key whose name contains `account_number`. Audit entries use `last4` instead of `account_number_last4`. | Found when main went red on the bank-account audit test. | Engineering conventions (audit values) | Implemented |
+
+## Added 23 Nov (client side of proposals)
+
+| ID | GH | Decision | Why | Docs to update | Status |
+|----|----|----------|-----|----------------|--------|
+| D-040 | 035 | `GET /jobs/{id}/proposals` lists proposals on the caller's own job (filter by status, sort by date or amount, page-based). Withdrawn proposals are hidden from the client. `GET /proposals/{id}` can be read by the worker who sent it or by the client who owns the job; everyone else gets 404. | Clients should not see offers workers took back. | Blueprint endpoint list, 6.9 | Implemented |
+| D-041 | 035 | Rejecting a proposal takes no reason. The `proposals` table has no reason column. Add one in v1.2 if the product owner wants workers to see why. | Schema has no field for it. | DB design (proposals), Blueprint 6.9 | Needs owner |
+| D-042 | 035 | When the client closes or cancels a job, proposals still SUBMITTED become EXPIRED with `decided_at` set. Rejected, accepted and withdrawn ones are untouched. | Blueprint 6.9 says proposals expire on closure. | Blueprint 6.9 | Implemented |

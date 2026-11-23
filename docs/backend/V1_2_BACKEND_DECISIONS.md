@@ -90,3 +90,11 @@ Decided by Backend A unless stated. Dates are 2026.
 | D-040 | 035 | `GET /jobs/{id}/proposals` lists proposals on the caller's own job (filter by status, sort by date or amount, page-based). Withdrawn proposals are hidden from the client. `GET /proposals/{id}` can be read by the worker who sent it or by the client who owns the job; everyone else gets 404. | Clients should not see offers workers took back. | Blueprint endpoint list, 6.9 | Implemented |
 | D-041 | 035 | Rejecting a proposal takes no reason. The `proposals` table has no reason column. Add one in v1.2 if the product owner wants workers to see why. | Schema has no field for it. | DB design (proposals), Blueprint 6.9 | Needs owner |
 | D-042 | 035 | When the client closes or cancels a job, proposals still SUBMITTED become EXPIRED with `decided_at` set. Rejected, accepted and withdrawn ones are untouched. | Blueprint 6.9 says proposals expire on closure. | Blueprint 6.9 | Implemented |
+
+## Added 23 Nov (acceptance)
+
+| ID | GH | Decision | Why | Docs to update | Status |
+|----|----|----------|-----|----------------|--------|
+| D-043 | 075 | `POST /proposals/{id}/accept` runs in one transaction: the proposal becomes ACCEPTED, every other SUBMITTED proposal on the job becomes REJECTED, the job moves OPEN to IN_PROGRESS (atomic, so two accepts cannot both win) and `ProposalAccepted` fires. The job must be OPEN and unexpired, and the worker profile must still be ACTIVE. | BR-14. | Blueprint 6.9 | Implemented |
+| D-044 | 075 | Contract creation is a synchronous listener on `ProposalAccepted`, owned by the Contracts module (GH-046). If the listener throws, the whole acceptance rolls back. Until GH-046 exists, accepting leaves the job IN_PROGRESS with no contract. | Keeps Proposals free of a Contracts dependency while staying atomic. | Blueprint 6.9, 6.10 | Implemented |
+| D-045 | 075 | Amount rules (BR-19): a priced proposal takes no `agreed_amount_kobo` (422 if sent) and its price becomes the contract amount. An unpriced application must carry `agreed_amount_kobo`, a positive whole number of kobo up to 10,000,000,000. The proposal row is never changed. The event carries `amountKobo` and `amountWasAgreed`. | BR-19. "Within the job's limits" is still undefined (see D-030). | Blueprint BR-19 | Needs owner |

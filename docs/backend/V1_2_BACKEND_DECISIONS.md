@@ -72,3 +72,13 @@ Decided by Backend A unless stated. Dates are 2026.
 | D-032 | all | Modules talk through read-only interfaces: `UserDirectoryInterface` (Identity), `ProfileDirectoryInterface` (Profiles), `JobDirectoryInterface` (Jobs), `VerificationStatusInterface` (Verification). They return small data objects, never models. | Module boundary rule. | Blueprint module map (cross-module interfaces table) | Implemented |
 | D-033 | 005 | Backend B's amendments A-01 (idempotency error codes) and A-04 (Media defaults) are accepted as built. A-03 (attachment limits) needs the product owner. A-02 and A-05 are documentation fixes. | See `V1_2_AMENDMENTS.md`. | per that file | Implemented |
 | D-034 | all | Money is integer kobo everywhere; the API returns `*_kobo` fields and a `currency` of NGN. | Blueprint money rule. | none | Implemented |
+
+## Added 23 Nov
+
+| ID | GH | Decision | Why | Docs to update | Status |
+|----|----|----------|-----|----------------|--------|
+| D-035 | 031 | `GET /jobs` is public and lists OPEN, unexpired jobs. Pagination is page-based (`page`, `per_page` max 50), the same as worker browse, not cursor-based. No response caching in the MVP; add it if the list gets slow. `mine=true` (sign-in required) lists the caller's own jobs in every status, with an optional `status` filter. | Simple and consistent. A cursor can be added later without breaking callers. | Blueprint endpoint list, 6.8 | Needs owner |
+| D-036 | 031 | Filters: category (a parent also matches its active children), work_mode, application_mode, state, city, `min_budget_kobo` and `max_budget_kobo` (match any job whose budget range overlaps), keyword `q`. Keyword search uses the MySQL FULLTEXT index for terms of 3 or more characters, and LIKE for shorter terms. Sorts: `newest` (default), `budget_high`, `budget_low` (by the budget minimum). List rows carry a 300-character summary, not the full description. | Matches the indexes in the DB design. | Blueprint 6.8 | Implemented |
+| D-037 | 073 | Screening answers must cover every required question on the job and may answer only the job's own questions. Blank answers are rejected, not dropped. Stored in the job's question order. | BR-17. | Blueprint 6.9 | Implemented |
+| D-038 | 073 | A proposal can carry `available_from` (not in the past) and up to 5 `portfolio_media_ids`. Each sample must be a PORTFOLIO file owned by the worker's own profile. | OI-16 sets 5 portfolio samples. | Blueprint 6.9, DB design (proposals) | Implemented |
+| D-039 | all | The audit redactor blanks any key whose name contains `account_number`. Audit entries use `last4` instead of `account_number_last4`. | Found when main went red on the bank-account audit test. | Engineering conventions (audit values) | Implemented |

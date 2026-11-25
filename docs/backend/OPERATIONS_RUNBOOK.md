@@ -16,6 +16,7 @@ For whoever runs GigsHive in staging or production. Production readiness work (b
 
 | Task | Frequency | What it does | If it stops |
 |---|---|---|---|
+| `wallet:verify-ledger` | daily 02:00 | Checks the money invariants (wallet vs ledger, escrow, stuck payments and payouts, failed webhooks); logs `ledger.invariant_failed` at critical level and exits non-zero on any drift. Read-only. | Drift goes unnoticed until a user complains. |
 | `payouts:process` | every minute | Sends approved payouts to the bank and settles results (also repairs payouts whose result was missed). | Withdrawals sit in REQUESTED/PROCESSING. |
 | `contracts:auto-release` | every 10 minutes | Releases escrow for delivered contracts whose review deadline has passed. | Workers are not paid when clients stay silent. |
 | `payments:expire-abandoned` | every 10 minutes | Marks payments the client never completed as ABANDONED after one last check with the gateway. | Pending payments pile up; contracts stay unfunded. |
@@ -85,7 +86,7 @@ Every command can be run by hand (`php artisan <name>`), and is safe to repeat.
 
 ## 7. Monitoring (alerts to wire in GH-064)
 
-Alert on: any non-200 from `/ready`; queue backlog on `payments` for over 5 minutes; failed webhook events greater than 0; any `healthy: false` from the reconciliation report (call it every 15 minutes with a service staff account); payouts PROCESSING for over 24 hours; log lines at `critical` level (for example `payout.amount_mismatch`, `contracts.funded_but_not_pending`); elevated 5xx. Every response carries a `request_id`; logs carry the same id, so a user's screenshot of an error finds the log line.
+Alert on: any non-200 from `/ready`; queue backlog on `payments` for over 5 minutes; failed webhook events greater than 0; any `healthy: false` from the reconciliation report (call it every 15 minutes with a service staff account); payouts PROCESSING for over 24 hours; log lines at `critical` level (for example `ledger.invariant_failed`, `payout.amount_mismatch`, `contracts.funded_but_not_pending`); elevated 5xx. Every response carries a `request_id`; logs carry the same id, so a user's screenshot of an error finds the log line.
 
 ## 8. Open decisions
 

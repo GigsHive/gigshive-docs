@@ -12,10 +12,10 @@ Each has a row in `V1_2_BACKEND_DECISIONS.md` (D-128 to D-137) with status `Deci
 | D-129 | Dual approval (D-101) | **On** from ₦1,000,000 (`PAYOUT_DUAL_APPROVAL_MIN_KOBO=100000000`). Auto-approve stays at ₦500,000. Needs two Finance accounts. |
 | D-130 | Paystack sandbox items (D-062, D-072, D-097, D-123d) | Launch gates, not choices: all must pass in staging. Transfers need OTP off and the server IPs allow-listed. |
 | D-131 | Refund and fee policy (D-068, D-071) | Keep as built. Strays refunded by staff within 2 business days. The client fee on cancel is moot while the client fee is 0%. |
-| D-132 | Bank name matching (D-061) | Do not block launch. First payout to every new bank account needs staff approval (follow-up build). |
+| D-132 | Bank name matching (D-061) | Do not block launch. First payout to every new bank account needs staff approval, already built; Finance compares the names. |
 | D-133 | Disputes (D-113) | Not in the MVP. Launch as an invite-only beta; the dispute flow is the first task after launch and must precede public launch. |
-| D-134 | Search (D-107) | Search text needs at least 3 characters (follow-up build). Keep exact page totals. |
-| D-135 | Security open items (D-127) | S-05 built with the suspend/delete feature; S-06 no web origin at launch; S-07 done; S-08 12 MB limit; S-09 leaked-password check on in production (follow-up). |
+| D-134 | Search (D-107) | Search text needs at least 3 characters (built). Keep exact page totals. |
+| D-135 | Security open items (D-127) | S-05 built with the suspend/delete feature; S-06 no web origin at launch; S-07 done; S-08 12 MB limit; S-09 leaked-password check on in production (built). |
 | D-136 | Email and SMS providers | Email: Amazon SES (already supported). SMS: none at launch (codes go by email; no SMS adapter exists). |
 | D-137 | Storage, backups, on-call | S3 private bucket, daily backups with point-in-time recovery, restore rehearsal before launch, on-call by role. |
 
@@ -41,21 +41,21 @@ from the refunds tools. Cancellation before any deliverable stays as built (D-07
 becomes a dispute.
 
 **D-132 Bank name matching.** Matching needs the verified legal name, which the Verification module does not expose. Building that interface for launch is more risk than it removes.
-Instead, the first payout to any newly added bank account always waits for Finance approval (whatever the amount), where staff compare the resolved account name with the worker's name.
-This is a follow-up code change (new task). Until it ships, Finance should review all new bank accounts weekly from the payout list.
+Instead, the first payout to a bank account that has never been paid always waits for Finance approval (whatever the amount), where staff compare the resolved account name with the worker's name.
+This was already built (OI-06, `PayoutService::requiresApproval`), so no code change is needed. Finance must actually do the name comparison at that step.
 
 **D-133 Disputes.** There is no dispute endpoint. Delivered work that the client does not approve is settled by revisions (limit 2) or by auto-release after 7 days; that favours the worker.
 So launch **invite-only** with a small cohort, and give support one named person to handle complaints by hand. Before public launch, build the dispute flow (freeze the hold, evidence,
 staff decision); the release code already accepts a staff resolution of a disputed contract. Confirm with a staging test that staff can stop an auto-release (for example by extending the review window) because there is
 no dispute state to use today.
 
-**D-134 Search.** Terms under 3 characters scan every open job (195 ms at 150,000 jobs, about 1.3 s at 1,000,000). Require 3 or more characters for `q` (422 `VALIDATION_ERROR`), which also
-matches the full-text index. Keep exact page totals at launch; switch to "has more" paging when open jobs pass about 200,000. Follow-up change: request validation plus a test and the OpenAPI file.
+**D-134 Search.** Terms under 3 characters scan every open job (195 ms at 150,000 jobs, about 1.3 s at 1,000,000). Require 3 or more characters for `q` (422 `VALIDATION_FAILED`), which also
+matches the full-text index. Keep exact page totals at launch; switch to "has more" paging when open jobs pass about 200,000. Built in the GH-060 follow-up PR (validation `min:3` on `GET /jobs`, test updated).
 
 **D-135 Security items.** S-05: a rule for the team: no endpoint that suspends or deletes a marketplace user ships without revoking that user's tokens and rejecting non-active users in the same change.
 S-06: the mobile apps do not use CORS and tokens travel in a header, so no web origin is allowed at launch; add an explicit list when a web client exists (`config/cors.php`).
 S-07: the security headers middleware is merged (GH-060 A). S-08: set `client_max_body_size 12m` (largest upload limit is 10 MB plus form overhead) and the matching PHP limits.
-S-09: turn on the leaked-password check for registration, password change and reset in production (follow-up change using `Password::uncompromised()`); it calls the Have I Been Pwned range service, which sends only part of a hash.
+S-09: turn on the leaked-password check for registration, password change and reset in production (built: `Password::defaults()` with `uncompromised()` when `APP_ENV=production`); it calls the Have I Been Pwned range service, which sends only part of a hash.
 
 **D-136 Email and SMS.** Amazon SES is already a supported mail transport, is cheap and needs only domain verification and a sending-limit increase (**Action:** verify the domain with SPF, DKIM and DMARC and request production access).
 Postmark is the fallback if deliverability is poor. SMS: the Sms module has only `log` and `fake` adapters, and verification and password reset codes are sent by email, so no SMS provider is needed for launch.

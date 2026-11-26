@@ -77,7 +77,7 @@ Every command can be run by hand (`php artisan <name>`), and is safe to repeat.
 
 **Audit trail.** Staff actions (approvals, config changes, suspensions, removals) are in `GET /admin/audit-logs`; filter by action, subject or actor.
 
-## 6. Backups and recovery (to be finished in GH-064)
+## 6. Backups and recovery (to be finished in GH-064; checklist in PRODUCTION_READINESS.md)
 
 - The database is the system of record. Take daily full backups and keep point-in-time recovery if the host offers it; test a restore before launch.
 - Uploaded files are in the object store; enable versioning there.

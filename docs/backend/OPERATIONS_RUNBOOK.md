@@ -38,7 +38,7 @@ Every command can be run by hand (`php artisan <name>`), and is safe to repeat.
 | `PAYMENTS_COLLECTION_DRIVER`, `PAYMENTS_PAYOUT_DRIVER` | `fake` in development and tests; `paystack` in staging and production. |
 | `PAYSTACK_SECRET_KEY` | Paystack secret key (test key in staging, live key in production). Also verifies webhook signatures. |
 | `BANK_ACCOUNT_HASH_KEY`, `KYC_HMAC_KEY` | Keys for hashing bank-account and identity numbers. Losing or changing them breaks duplicate detection; generate once and back up securely. |
-| `KYC_DRIVER` | `manual` (staff review) in the MVP. |
+| `KYC_DRIVER` | `manual` (staff review) in the MVP. With a provider driver, a queue worker must run: verification checks are queued jobs and their payloads hold the identifier (encrypted). Prune `failed_jobs` weekly (`php artisan queue:prune-failed --hours=168`). |
 | `SMS_DRIVER`, `MAIL_*` | Email and SMS delivery. `log` drivers send nothing. Decision needed: which providers (see section 8). |
 | `MEDIA_PRIVATE_DISK`, `MEDIA_PUBLIC_DISK`, `AWS_*` | File storage. Use an object store in production. |
 | `API_DOCS_ENABLED` | Off by default in production. |

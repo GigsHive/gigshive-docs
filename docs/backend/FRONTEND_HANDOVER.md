@@ -30,7 +30,7 @@ Everything the web and mobile teams need to build against the backend. The machi
 | PAYOUT_BELOW_MINIMUM | 422 | Below the minimum withdrawal; show the message from the API. |
 | WALLET_FROZEN | 409 | Wallet cannot be used; contact support. |
 | DUPLICATE_BANK_ACCOUNT | 409 | The account is already saved. |
-| IDEMPOTENCY_KEY_INVALID / _REUSED / REQUEST_IN_PROGRESS | 400 / 409 / 409 | Missing or bad key; key reused with another body; the first request is still running (retry shortly). |
+| IDEMPOTENCY_KEY_INVALID / IDEMPOTENCY_KEY_REUSED / IDEMPOTENCY_REQUEST_IN_PROGRESS | 400 / 409 / 409 | Missing or bad key; key reused with another body; the first request is still running (retry shortly). |
 | PROVIDER_UNAVAILABLE | 502 | The payment or bank provider failed. Nothing was changed; offer a retry. |
 | LEDGER_REFERENCE_CONFLICT | 409 | Internal duplicate guard; treat as a retry. |
 

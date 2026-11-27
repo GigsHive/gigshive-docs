@@ -161,6 +161,8 @@ Decided by Backend B.
 | D-135 | 060 | S-05 token revocation ships with any user suspend or delete endpoint; S-06 no web origin at launch; S-07 headers merged; S-08 `client_max_body_size 12m`; S-09 leaked-password check on in production (built). | Closes the open items in `SECURITY_REVIEW_B.md`. | Blueprint 10 | Decided |
 | D-136 |  | Email through Amazon SES (domain verification and production access needed); no SMS provider at launch because codes go by email and only `log` and `fake` SMS adapters exist. | Smallest set that works; SMS needs a vendor and an adapter first. | Blueprint 6.14 | Decided |
 | D-137 |  | S3 private bucket (Block Public Access, versioning) plus a public bucket for public images; daily backups kept 30 days with 7 days point-in-time recovery, restore rehearsed before launch and quarterly, restores need two people; on-call alternates between Backend A and B with the project lead as escalation. | Gives staging and production a concrete target. | Runbook sections 6 and 7 | Decided |
+| D-138 | 024 | Pre-moderation of new jobs stays off at launch; jobs go straight to OPEN and moderators remove bad ones afterwards. | Smallest launch scope; revisit if spam appears. | Blueprint 6.8, OI-10 | Decided |
+| D-139 | 034 | A bid does not have to stay inside the job's budget range. | Clients see the amount and choose. | Blueprint BR-15 | Decided |
 
 ## Payments, Wallet and Contracts (Backend B)
 

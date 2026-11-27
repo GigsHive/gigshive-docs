@@ -2,7 +2,7 @@
 
 The product owner was not available, so these were decided by Backend B with the project lead's go-ahead. Each is a reasoned default,
 not a sign-off: the real owner can change any of them, and a few depend on a contract or account only a person can set up (marked **Action**).
-Each has a row in `V1_2_BACKEND_DECISIONS.md` (D-128 to D-137) with status `Decided`.
+Each has a row in `V1_2_BACKEND_DECISIONS.md` (D-128 to D-139) with status `Decided`.
 
 ## Summary
 
@@ -65,3 +65,19 @@ Choose one (for example a Nigerian aggregator with a registered sender ID) when 
 - Storage: Amazon S3 in one region (af-south-1 for latency), a private bucket with Block Public Access on and versioning on, and a separate public bucket for public images only. **Action:** create the buckets and an access key limited to them.
 - Backups: a daily full backup kept for 30 days plus point-in-time recovery for 7 days; a restore is rehearsed before launch and then every quarter. Restores need two people: the engineer and the project lead.
 - On-call: Backend A and Backend B alternate weeks, with the project lead as escalation. **Action:** record the names and phone numbers and the alert channel in the runbook. Money alerts (reconciliation, failed webhooks, payouts stuck) page immediately; everything else is next business day.
+
+## The other open rows (every remaining `Needs owner` or `Open` row in the log)
+
+The log had 44 rows waiting for the owner. The decisions above cover the ones that block launch. The rest are choices already built and tested; the proposal is to **confirm them as built**. The owner may change any of them, but each change is new work. Three need a short answer:
+
+| Row | Question | Proposed answer |
+|---|---|---|
+| D-024 (D-138) | Pre-moderation of new jobs (OI-10)? | Stay off at launch; jobs go straight to OPEN. Moderators remove bad jobs afterwards (D-047). Revisit if spam appears in the beta. |
+| D-030 (D-139) | Must a bid stay inside the job's budget range? | No. Clients see the amount and choose. Revisit if complaints arrive. |
+| D-052 | Notifications were built before the plan order allowed. | Accept: it is in-app only, needs nothing from production readiness, and is merged. |
+
+Confirm as built (no change proposed): D-002, D-004, D-005, D-010, D-021, D-029, D-035, D-041, D-045, D-047, D-051, D-057, D-058, D-059, D-060, D-062 (see D-130),
+D-064, D-065, D-069, D-075, D-078, D-081, D-088, D-089, D-104, D-109, D-110, D-117, D-118, D-120, D-123.
+
+Two of these have a task attached: **D-117** (a true parallel withdrawal test needs MySQL) is run during staging acceptance, and **D-118 and D-120** (KYC checks as queued jobs with an
+encrypted payload) mean `failed_jobs` must be pruned weekly, which is already in the runbook and the production checklist.
